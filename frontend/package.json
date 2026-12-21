@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:ci": "vitest run --coverage --coverage.include=src/api/solaraecho.ts --coverage.include=src/solaraecho/** --coverage.include=src/App.tsx --coverage.include=src/AppNav.tsx --coverage.include=src/appView.ts --coverage.thresholds.lines=85 --coverage.thresholds.functions=85 --coverage.thresholds.statements=85"
+    "test:ci": "vitest run --coverage --coverage.include=src/api/solaraecho.ts --coverage.include=src/solaraecho/** --coverage.include=src/App.tsx --coverage.include=src/AppNav.tsx --coverage.include=src/appView.ts --coverage.exclude=src/solaraecho/testFixtures.ts --coverage.thresholds.lines=85 --coverage.thresholds.functions=85 --coverage.thresholds.statements=85"
   },
   "dependencies": {
     "react": "^19.2.0",
