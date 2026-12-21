@@ -6,6 +6,7 @@ SolaraEcho routes remain stateless and drop-in compatible with Radio Atlas (ADR-
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from typing import Any, cast
 
@@ -86,15 +87,27 @@ async def response_validation_error_handler(
     )
 
 
+def _sanitize_json_value(value: Any) -> Any:
+    """Convert non-finite floats recursively so ``JSONResponse`` never fails with 500."""
+
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _sanitize_json_value(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize_json_value(item) for item in value]
+    return value
+
+
 def _json_safe_errors(errors: Sequence[Any]) -> list[Any]:
-    """Serialize Pydantic validation errors safely when ``ctx`` holds exception instances."""
+    """Serialize Pydantic validation errors safely for JSONResponse (exceptions and NaN/Inf)."""
 
     safe = []
     for error in errors:
         entry = dict(error)
         if isinstance(entry.get("ctx"), dict):
             entry["ctx"] = {key: str(value) for key, value in entry["ctx"].items()}
-        safe.append(entry)
+        safe.append(_sanitize_json_value(entry))
     return cast(list[Any], jsonable_encoder(safe))
 
 
