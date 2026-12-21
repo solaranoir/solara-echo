@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   fetchSolaraEchoModels,
@@ -6,10 +6,14 @@ import {
   SolaraEchoApiError,
 } from "../api/solaraecho";
 import { AppNav } from "../AppNav";
+import { GeometricPathView } from "./components/GeometricPathView";
 import { PredictionForm } from "./components/PredictionForm";
+import { ResultsPanel } from "./components/ResultsPanel";
 import { DEFAULT_SCENARIO, DEMONSTRATION_SCENARIOS } from "./scenarios";
 import "./solaraecho.css";
 import type {
+  ExperimentSnapshot,
+  GeographicCoordinates,
   ModelCapabilities,
   PlacementTarget,
   PredictionFreshness,
@@ -23,12 +27,31 @@ export interface SolaraEchoViewProps {
   fetchImpl?: typeof fetch;
 }
 
+function parseCoords(latStr: string, lonStr: string): GeographicCoordinates | null {
+  const latitude = Number(latStr.trim());
+  const longitude = Number(lonStr.trim());
+  if (
+    !latStr.trim() ||
+    !lonStr.trim() ||
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    return null;
+  }
+  return { latitude, longitude };
+}
+
 /**
  * SolaraEcho v0.1 Terrestrial Propagation Observatory workspace.
  *
  * Implements revision-protected backend predictions (DF-044, DF-048), editable
  * demonstration scenarios (DF-014, DF-040), observatory focus mode (DF-012),
- * and dark-first / light-ready theming (DF-006).
+ * dark-first / light-ready theming (DF-006), geometric path visualization,
+ * signal journey, model transparency, and A/B scenario comparison.
  */
 export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
   const [formState, setFormState] = useState<ScenarioFormState>(() => ({ ...DEFAULT_SCENARIO }));
@@ -42,8 +65,15 @@ export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
 
   const [freshness, setFreshness] = useState<PredictionFreshness>("idle");
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
+  const [lastFeedlineLosses, setLastFeedlineLosses] = useState<{ tx: number; rx: number }>({
+    tx: 0,
+    rx: 0,
+  });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const [baselineSnapshot, setBaselineSnapshot] = useState<ExperimentSnapshot | null>(null);
+  const [trialSnapshot, setTrialSnapshot] = useState<ExperimentSnapshot | null>(null);
 
   const revisionRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
@@ -121,6 +151,10 @@ export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
           return;
         }
         setPrediction(response);
+        setLastFeedlineLosses({
+          tx: validation.txFeedlineLossDb,
+          rx: validation.rxFeedlineLossDb,
+        });
         setFreshness("fresh");
       } catch (error: unknown) {
         if (error instanceof DOMException && error.name === "AbortError") {
@@ -161,11 +195,43 @@ export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
     };
   }, []);
 
+  const txCoords = useMemo(
+    () => parseCoords(formState.txLatitude, formState.txLongitude),
+    [formState.txLatitude, formState.txLongitude],
+  );
+  const rxCoords = useMemo(
+    () => parseCoords(formState.rxLatitude, formState.rxLongitude),
+    [formState.rxLatitude, formState.rxLongitude],
+  );
+
+  const activeModelCapabilities = useMemo(
+    () =>
+      models.find(
+        (item) =>
+          item.model_id === (prediction?.model.model_id ?? formState.modelId),
+      ) ?? null,
+    [models, prediction?.model.model_id, formState.modelId],
+  );
+
   const handleFormChange = (patch: Partial<ScenarioFormState>) => {
     setFormState((prev) => ({ ...prev, ...patch }));
     setFieldErrors({});
     setErrorMessage(null);
     setFreshness((prev) => (prev === "fresh" ? "stale" : prev === "error" ? "idle" : prev));
+  };
+
+  const handlePlaceCoordinate = (target: PlacementTarget, coords: GeographicCoordinates) => {
+    if (target === "tx") {
+      handleFormChange({
+        txLatitude: String(coords.latitude),
+        txLongitude: String(coords.longitude),
+      });
+    } else {
+      handleFormChange({
+        rxLatitude: String(coords.latitude),
+        rxLongitude: String(coords.longitude),
+      });
+    }
   };
 
   const handleSwapStations = () => {
@@ -197,6 +263,18 @@ export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
     setErrorMessage(null);
     setPrediction(null);
     setFreshness("idle");
+  };
+
+  const captureSnapshot = (): ExperimentSnapshot | null => {
+    if (freshness !== "fresh" || !prediction) {
+      return null;
+    }
+    return {
+      capturedAtIso: new Date().toISOString(),
+      txFeedlineLossDb: lastFeedlineLosses.tx,
+      rxFeedlineLossDb: lastFeedlineLosses.rx,
+      response: prediction,
+    };
   };
 
   return (
@@ -269,20 +347,40 @@ export function SolaraEchoView({ apiBaseUrl, fetchImpl }: SolaraEchoViewProps) {
         />
 
         <div className="se-workspace">
-          <section className="se-panel" aria-label="Prediction status">
-            <h2>Prediction status</h2>
-            <p className="se-muted" role="status">
-              {freshness === "fresh" && prediction
-                ? `Calculated (${prediction.model.display_name} v${prediction.model.version}): ${prediction.path_loss_db.toFixed(2)} dB loss, ${prediction.received_power_dbm.toFixed(2)} dBm received.`
-                : freshness === "loading"
-                  ? "Calculating via SolaraEcho API…"
-                  : freshness === "stale"
-                    ? "Inputs changed — run prediction to recalculate."
-                    : freshness === "error"
-                      ? "Prediction did not complete. Review error details."
-                      : "Configure link parameters and run prediction."}
-            </p>
-          </section>
+          <GeometricPathView
+            tx={txCoords}
+            rx={rxCoords}
+            authoritativeDistanceKm={freshness === "fresh" && prediction ? prediction.distance_km : null}
+            placementTarget={placementTarget}
+            onSelectPlacement={setPlacementTarget}
+            onPlaceCoordinate={handlePlaceCoordinate}
+          />
+
+          <ResultsPanel
+            prediction={prediction}
+            modelCapabilities={activeModelCapabilities}
+            freshness={freshness}
+            txFeedlineLossDb={lastFeedlineLosses.tx}
+            rxFeedlineLossDb={lastFeedlineLosses.rx}
+            baselineSnapshot={baselineSnapshot}
+            trialSnapshot={trialSnapshot}
+            onCaptureBaseline={() => {
+              const snap = captureSnapshot();
+              if (snap) {
+                setBaselineSnapshot(snap);
+              }
+            }}
+            onCaptureTrial={() => {
+              const snap = captureSnapshot();
+              if (snap) {
+                setTrialSnapshot(snap);
+              }
+            }}
+            onClearComparison={() => {
+              setBaselineSnapshot(null);
+              setTrialSnapshot(null);
+            }}
+          />
         </div>
       </main>
 
