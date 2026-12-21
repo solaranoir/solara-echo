@@ -1,7 +1,8 @@
 """SolaraEcho terrestrial propagation intelligence module.
 
-Pure, stateless domain contracts, model protocol, and deterministic registry
-following Radio Atlas backend conventions (ADR-001).
+Pure, stateless domain contracts, model protocol, deterministic registry,
+analytical physics models, link budget, and prediction service following
+Radio Atlas backend conventions (ADR-001).
 """
 
 from app.solaraecho.errors import (
@@ -12,6 +13,31 @@ from app.solaraecho.errors import (
     ModelValidationError,
     SolaraEchoError,
     UnknownModelError,
+)
+from app.solaraecho.geodesy import (
+    WGS84_FLATTENING,
+    WGS84_MEAN_RADIUS_M,
+    WGS84_SEMI_MAJOR_AXIS_M,
+    WGS84_SEMI_MINOR_AXIS_M,
+    geodesic_distance_km,
+    geodesic_distance_m,
+    prediction_distance_m,
+)
+from app.solaraecho.link_budget import (
+    calculate_link_budget,
+    calculate_received_power_dbm,
+    dbm_to_watts,
+    watts_to_dbm,
+)
+from app.solaraecho.models import (
+    FSPL_CONSTANT_KM_MHZ,
+    SPEED_OF_LIGHT_M_S,
+    FreeSpacePathLossModel,
+    LogDistanceParameters,
+    LogDistancePathLossModel,
+    calculate_fspl_db,
+    calculate_log_distance_db,
+    parse_log_distance_parameters,
 )
 from app.solaraecho.protocol import (
     ApplicabilityRange,
@@ -41,14 +67,19 @@ from app.solaraecho.schemas import (
     UnitSemantics,
     UnsupportedMetric,
 )
+from app.solaraecho.service import PredictionService, create_default_registry
 
 __all__ = [
     "ApplicabilityRange",
     "DEFAULT_UNSUPPORTED_METRICS",
     "DuplicateModelError",
     "EmpiricalValidationStatus",
+    "FSPL_CONSTANT_KM_MHZ",
+    "FreeSpacePathLossModel",
     "GeographicCoordinates",
     "LinkBudgetSummary",
+    "LogDistanceParameters",
+    "LogDistancePathLossModel",
     "ModelApplicabilityError",
     "ModelCapabilities",
     "ModelCategory",
@@ -63,15 +94,32 @@ __all__ = [
     "PathLossResult",
     "PredictionRequest",
     "PredictionResponse",
+    "PredictionService",
     "PropagationModel",
     "PropagationPathInput",
     "ProvenanceKind",
     "ReceiverInput",
     "SCHEMA_VERSION",
+    "SPEED_OF_LIGHT_M_S",
     "SolaraEchoError",
     "TransmitterInput",
     "UnitSemantics",
     "UnknownModelError",
     "UnsupportedMetric",
+    "WGS84_FLATTENING",
+    "WGS84_MEAN_RADIUS_M",
+    "WGS84_SEMI_MAJOR_AXIS_M",
+    "WGS84_SEMI_MINOR_AXIS_M",
+    "calculate_fspl_db",
+    "calculate_link_budget",
+    "calculate_log_distance_db",
+    "calculate_received_power_dbm",
+    "create_default_registry",
+    "dbm_to_watts",
+    "geodesic_distance_km",
+    "geodesic_distance_m",
+    "parse_log_distance_parameters",
+    "prediction_distance_m",
     "validate_path_loss_result",
+    "watts_to_dbm",
 ]
