@@ -9,11 +9,13 @@ description = "SolaraEcho terrestrial propagation intelligence module for Radio 
 requires-python = ">=3.12"
 
 dependencies = [
+    "fastapi",
     "pydantic>=2.0",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "httpx",
     "mypy",
     "pytest",
     "pytest-cov",
