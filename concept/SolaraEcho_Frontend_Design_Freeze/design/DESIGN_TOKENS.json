@@ -1,0 +1,47 @@
+{
+  "status": "approved semantic palette; numeric layout defaults subject to audit",
+  "color": {
+    "background": "#10191f",
+    "panel": "#17262c",
+    "panelOriginal": "#192830",
+    "border": "#2c414a",
+    "teal": "#53c9b5",
+    "amber": "#d9ad65",
+    "muted": "#a4b8c5",
+    "text": "#e8eff1",
+    "instrument": "#0b171c",
+    "error": "#ffb5a9",
+    "focus": "#53c9b5"
+  },
+  "font": {
+    "ui": "system-ui, sans-serif",
+    "measurement": "ui-monospace, monospace"
+  },
+  "spacingPx": [
+    4,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    24,
+    28
+  ],
+  "radiusPx": {
+    "control": 5,
+    "instrument": 10,
+    "panel": 14
+  },
+  "layout": {
+    "sidebarPx": 300,
+    "maxWidthPx": 1600,
+    "mobileBreakpointPx": 780
+  },
+  "accessibility": {
+    "targetSizePx": 44,
+    "reducedMotion": true,
+    "status": "target"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "approved budget approach; initial numeric targets subject to baseline and approved exceptions",
+  "LCP_ms": 2500,
+  "INP_ms": 200,
+  "CLS": 0.1,
+  "instrument_feedback_ms": 100,
+  "curve_update_ms": 100,
+  "api_p95_ms": 500,
+  "live_debounce_ms": 400,
+  "incremental_js_compressed_KiB": 250,
+  "minimum_viewport_css_px": 320,
+  "measurement": "Document device, network, map conditions and load; lab baseline initially; real-user p75 when available."
+}

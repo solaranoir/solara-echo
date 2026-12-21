@@ -1,0 +1,37 @@
+{
+  "note": "Proposed view states, not backend schema",
+  "states": [
+    {
+      "id": "initial",
+      "expected": "No result; configure stations"
+    },
+    {
+      "id": "invalid",
+      "expected": "Field error; no submit"
+    },
+    {
+      "id": "loading",
+      "expected": "Announce progress; prevent duplicate"
+    },
+    {
+      "id": "success",
+      "expected": "Metrics, units, model metadata"
+    },
+    {
+      "id": "stale",
+      "expected": "Old result labeled; export disabled"
+    },
+    {
+      "id": "unsupported",
+      "expected": "Explain applicability"
+    },
+    {
+      "id": "network_error",
+      "expected": "Preserve inputs; retry"
+    },
+    {
+      "id": "out_of_order",
+      "expected": "Ignore superseded response"
+    }
+  ]
+}

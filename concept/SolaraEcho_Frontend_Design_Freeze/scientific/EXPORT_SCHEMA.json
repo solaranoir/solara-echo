@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed scenario/result export v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "application",
+    "scenario",
+    "model",
+    "prediction_timestamp",
+    "result",
+    "applicability"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "application": {
+      "const": "SolaraEcho"
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "frequency_hz",
+        "transmit_power_w",
+        "tx_coordinates",
+        "rx_coordinates",
+        "tx_antenna_gain_dbi",
+        "rx_antenna_gain_dbi",
+        "tx_feedline_loss_db",
+        "rx_feedline_loss_db",
+        "model_parameters"
+      ],
+      "properties": {
+        "frequency_hz": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transmit_power_w": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tx_antenna_gain_dbi": {
+          "type": "number"
+        },
+        "rx_antenna_gain_dbi": {
+          "type": "number"
+        },
+        "tx_feedline_loss_db": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rx_feedline_loss_db": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tx_coordinates": {
+          "type": "object",
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        },
+        "rx_coordinates": {
+          "type": "object",
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        },
+        "model_parameters": {
+          "type": "object"
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "prediction_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "distance_m",
+        "path_loss_db",
+        "received_power_dbm",
+        "initial_bearing_deg",
+        "link_budget"
+      ],
+      "properties": {
+        "distance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "path_loss_db": {
+          "type": "number"
+        },
+        "received_power_dbm": {
+          "type": "number"
+        },
+        "initial_bearing_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "link_budget": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "stage",
+              "power_dbm"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              },
+              "power_dbm": {
+                "type": "number"
+              },
+              "contribution_db": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "required": [
+        "status",
+        "warnings",
+        "assumptions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

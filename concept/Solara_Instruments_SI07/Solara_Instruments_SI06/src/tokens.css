@@ -1,0 +1,17 @@
+:root {
+  --echo-background: #10191f;
+  --echo-panel: #17262c;
+  --echo-panelOriginal: #192830;
+  --echo-border: #2c414a;
+  --echo-teal: #53c9b5;
+  --echo-amber: #d9ad65;
+  --echo-muted: #a4b8c5;
+  --echo-text: #e8eff1;
+  --echo-instrument: #0b171c;
+  --echo-error: #ffb5a9;
+  --echo-focus: #53c9b5;
+  --echo-font-ui: system-ui, sans-serif;
+  --echo-font-mono: ui-monospace, monospace;
+  --echo-radius-panel: 14px;
+  --echo-sidebar: 300px;
+}

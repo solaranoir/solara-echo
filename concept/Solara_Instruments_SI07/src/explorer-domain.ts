@@ -1,0 +1,6 @@
+export const C=299792458;
+export type Explorer={frequencyHz:number;distanceM:number;referenceM:number;referenceLossDb:number;exponent:number;compare:boolean};
+export const fspl=(frequencyHz:number,distanceM:number):number=>{if(!Number.isFinite(frequencyHz)||frequencyHz<=0||!Number.isFinite(distanceM)||distanceM<=0)throw new RangeError('Positive finite frequency and distance required');return 20*(Math.log10(4*Math.PI/C)+Math.log10(frequencyHz)+Math.log10(distanceM))};
+export function logDistance(distanceM:number,referenceM:number,referenceLossDb:number,exponent:number):number {if(![distanceM,referenceM,referenceLossDb,exponent].every(Number.isFinite)||referenceM<=0||distanceM<referenceM||exponent<=0)throw new RangeError('Outside reference domain');return referenceLossDb+10*exponent*(Math.log10(distanceM)-Math.log10(referenceM))}
+export const demoExplorer=():Explorer=>({frequencyHz:146520000,distanceM:5000,referenceM:100,referenceLossDb:fspl(146520000,100),exponent:3,compare:true});
+export function samples(e:Explorer){return Array.from({length:61},(_,i)=>{const distanceM=100*10**(i/20);return {distanceM,free:fspl(e.frequencyHz,distanceM),log:e.compare&&distanceM>=e.referenceM?logDistance(distanceM,e.referenceM,e.referenceLossDb,e.exponent):null}})}

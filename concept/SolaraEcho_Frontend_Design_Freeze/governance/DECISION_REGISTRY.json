@@ -1,0 +1,485 @@
+{
+  "version": "1.0",
+  "decisions": [
+    {
+      "id": "DF-001",
+      "round": 1,
+      "title": "Visual identity",
+      "decision": "Terrestrial Observatory + RF instruments",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-002",
+      "round": 1,
+      "title": "Color system",
+      "decision": "Retain v4 semantic palette",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-003",
+      "round": 1,
+      "title": "Instrument styling",
+      "decision": "Hybrid",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-004",
+      "round": 1,
+      "title": "Typography",
+      "decision": "Sans-serif + monospace",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-005",
+      "round": 1,
+      "title": "Brand relationship",
+      "decision": "Distinct Radio Atlas sub-brand",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-006",
+      "round": 1,
+      "title": "Theme support",
+      "decision": "Dark-first, light-ready",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-007",
+      "round": 1,
+      "title": "Motion",
+      "decision": "Restrained functional motion",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-008",
+      "round": 2,
+      "title": "Primary workspace layout",
+      "decision": "Geographic workspace",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-009",
+      "round": 2,
+      "title": "Navigation architecture",
+      "decision": "Activity-based navigation",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-010",
+      "round": 2,
+      "title": "Instrument organization",
+      "decision": "Four instrument clusters with progressive disclosure",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-011",
+      "round": 2,
+      "title": "Results workspace",
+      "decision": "Three-state analytical deck",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-012",
+      "round": 2,
+      "title": "Observatory focus mode",
+      "decision": "Integrated focus mode",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-013",
+      "round": 2,
+      "title": "Responsive design",
+      "decision": "Adaptive map-first layout",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-014",
+      "round": 2,
+      "title": "First-run experience",
+      "decision": "Editable demonstration scenario",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-015",
+      "round": 2,
+      "title": "Workspace persistence",
+      "decision": "Local continuity with reset controls",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-016",
+      "round": 2,
+      "title": "Panel customization",
+      "decision": "Constrained workspace customization",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-017",
+      "round": 3,
+      "title": "Frequency tuning",
+      "decision": "Hybrid rotary tuner with precision entry",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-018",
+      "round": 3,
+      "title": "Transmitter power",
+      "decision": "Logarithmic instrument with W/dBm readouts",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-019",
+      "round": 3,
+      "title": "Antenna gain",
+      "decision": "Paired rotary instruments with accessible alternatives",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-020",
+      "round": 3,
+      "title": "Station placement",
+      "decision": "Explicit placement modes and draggable markers",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-021",
+      "round": 3,
+      "title": "Model selection",
+      "decision": "Illustrated model cards with progressive disclosure",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-022",
+      "round": 3,
+      "title": "Precision settings",
+      "decision": "Synchronized collapsible precision settings",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-023",
+      "round": 3,
+      "title": "Calculation behavior",
+      "decision": "Manual default with debounced live mode",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-024",
+      "round": 3,
+      "title": "Instrument feedback",
+      "decision": "Contextual feedback with explicit result freshness",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-025",
+      "round": 3,
+      "title": "Distance exploration",
+      "decision": "Independent what-if exploration",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-026",
+      "round": 3,
+      "title": "Scenario safety",
+      "decision": "Bounded undo/redo and separate resets",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-027",
+      "round": 3,
+      "title": "Instrument accessibility",
+      "decision": "Equivalent accessible interaction methods",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-028",
+      "round": 3,
+      "title": "Instrument architecture",
+      "decision": "Reusable local primitives designed for future extraction",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-029",
+      "round": 4,
+      "title": "Geographic visualization",
+      "decision": "Real geographic basemap with neutral scientific overlays",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-030",
+      "round": 4,
+      "title": "Primary scientific readouts",
+      "decision": "Four primary measurements with model metadata",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-031",
+      "round": 4,
+      "title": "Signal journey",
+      "decision": "Enhanced signal journey in core MVP",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-032",
+      "round": 4,
+      "title": "Path-loss visualization",
+      "decision": "Interactive distance explorer with model comparison",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-033",
+      "round": 4,
+      "title": "Scientific transparency",
+      "decision": "Mandatory model transparency panel",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-034",
+      "round": 4,
+      "title": "Uncertainty representation",
+      "decision": "Explicit applicability and limitations without unsupported confidence",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-035",
+      "round": 4,
+      "title": "Experiment comparison",
+      "decision": "Two-scenario comparison as MVP stretch feature",
+      "status": "approved",
+      "scope": "P1"
+    },
+    {
+      "id": "DF-036",
+      "round": 4,
+      "title": "Antenna pattern laboratory",
+      "decision": "Defer isolated educational laboratory to v0.2",
+      "status": "approved",
+      "scope": "v0.2"
+    },
+    {
+      "id": "DF-037",
+      "round": 4,
+      "title": "Advanced visualizations",
+      "decision": "Reserve extension points and defer implementation",
+      "status": "approved",
+      "scope": "future"
+    },
+    {
+      "id": "DF-038",
+      "round": 4,
+      "title": "Field Guide",
+      "decision": "Integrated lightweight scientific Field Guide",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-039",
+      "round": 4,
+      "title": "Scientific exports",
+      "decision": "Versioned JSON and human-readable summaries",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-040",
+      "round": 4,
+      "title": "Demonstration experiments",
+      "decision": "Five bundled editable demonstration scenarios",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-041",
+      "round": 5,
+      "title": "Frontend architecture",
+      "decision": "Feature-oriented modular architecture",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-042",
+      "round": 5,
+      "title": "Component design system",
+      "decision": "Four-layer component system with isolated gallery",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-043",
+      "round": 5,
+      "title": "State management",
+      "decision": "Explicit typed state ownership and scenario reducer",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-044",
+      "round": 5,
+      "title": "Calculation authority",
+      "decision": "Backend-authoritative predictions with labeled local previews",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-045",
+      "round": 5,
+      "title": "API integration",
+      "decision": "Contract-first OpenAPI with typed runtime validation",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-046",
+      "round": 5,
+      "title": "Scientific units and precision",
+      "decision": "Canonical units and lossless precision editing",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-047",
+      "round": 5,
+      "title": "Visualization dependencies",
+      "decision": "Reuse existing dependencies with thin adapters",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-048",
+      "round": 5,
+      "title": "Asynchronous request lifecycle",
+      "decision": "Revision-protected requests with cancellation and recovery",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-049",
+      "round": 5,
+      "title": "Persistence and privacy",
+      "decision": "Versioned local persistence with validation and privacy controls",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-050",
+      "round": 5,
+      "title": "Accessibility standards",
+      "decision": "WCAG 2.2 AA target with automated and manual verification",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-051",
+      "round": 5,
+      "title": "Performance standards",
+      "decision": "Explicit budgets with baseline and regression measurements",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-052",
+      "round": 5,
+      "title": "Testing architecture",
+      "decision": "Risk-based layered testing with shared scientific fixtures",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-053",
+      "round": 5,
+      "title": "Visual regression",
+      "decision": "Deterministic responsive screenshot baselines",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-054",
+      "round": 5,
+      "title": "Browser support",
+      "decision": "Evergreen browsers with cross-browser and device verification",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-055",
+      "round": 5,
+      "title": "Observability",
+      "decision": "Structured privacy-conscious diagnostics",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-056",
+      "round": 5,
+      "title": "Security and dependencies",
+      "decision": "Secure defaults with dependency and asset governance",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-057",
+      "round": 5,
+      "title": "CI/CD quality gates",
+      "decision": "Mandatory CI gates and preview verification",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-058",
+      "round": 5,
+      "title": "Agent coordination",
+      "decision": "Dependency-aware ownership and controlled design changes",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-059",
+      "round": 5,
+      "title": "Release acceptance",
+      "decision": "Evidence-based completion with approved exceptions",
+      "status": "approved",
+      "scope": "P0"
+    },
+    {
+      "id": "DF-060",
+      "round": 5,
+      "title": "Implementation sequencing",
+      "decision": "Seven implementation waves and revised MVP estimate",
+      "status": "approved",
+      "scope": "P0"
+    }
+  ]
+}

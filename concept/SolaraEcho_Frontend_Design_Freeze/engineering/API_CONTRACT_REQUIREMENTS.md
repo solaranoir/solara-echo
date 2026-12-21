@@ -1,0 +1,3 @@
+# API contract requirements
+
+Reconcile actual OpenAPI before coding. Model discovery returns IDs, versions, parameters, constraints and applicability. Prediction request includes exact canonical scenario; response includes request identity, model version, distance, bearing, path loss, received power, six-stage contributions, assumptions and structured warnings. Stable field errors and runtime validation. No invented endpoint paths. Original backlog used MHz/dBm; frozen canonical Hz/W requires explicit lossless adapter or approved contract migration. Backend WGS84 authoritative; preview provisional. Contract tests cover unsupported, malformed and missing fields.

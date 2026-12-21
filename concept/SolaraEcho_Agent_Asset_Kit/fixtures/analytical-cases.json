@@ -1,0 +1,97 @@
+{
+  "note": "Independent distance-based analytical fixtures, not coordinate/API payloads. FSPL uses exact c=299792458 m/s. Compare raw values with 1e-6 dB tolerance; display rounds to two decimals.",
+  "cases": [
+    {
+      "id": "vhf",
+      "model": "fspl",
+      "inputs": {
+        "frequency_mhz": 146.52,
+        "distance_m": 5000,
+        "power_w": 5,
+        "tx_gain_dbi": 0,
+        "rx_gain_dbi": 0,
+        "tx_loss_db": 0,
+        "rx_loss_db": 0
+      },
+      "expected": {
+        "path_loss_db": 89.74512151,
+        "tx_power_dbm": 36.98970004,
+        "received_power_dbm": -52.75542147
+      }
+    },
+    {
+      "id": "uhf",
+      "model": "fspl",
+      "inputs": {
+        "frequency_mhz": 446,
+        "distance_m": 5000,
+        "power_w": 5,
+        "tx_gain_dbi": 0,
+        "rx_gain_dbi": 0,
+        "tx_loss_db": 0,
+        "rx_loss_db": 0
+      },
+      "expected": {
+        "path_loss_db": 99.41388048,
+        "tx_power_dbm": 36.98970004,
+        "received_power_dbm": -62.42418044
+      }
+    },
+    {
+      "id": "gain-loss",
+      "model": "fspl",
+      "inputs": {
+        "frequency_mhz": 146.52,
+        "distance_m": 5000,
+        "power_w": 5,
+        "tx_gain_dbi": 6,
+        "rx_gain_dbi": 3,
+        "tx_loss_db": 1,
+        "rx_loss_db": 2
+      },
+      "expected": {
+        "path_loss_db": 89.74512151,
+        "tx_power_dbm": 36.98970004,
+        "received_power_dbm": -46.75542147
+      }
+    },
+    {
+      "id": "reference",
+      "model": "fspl",
+      "inputs": {
+        "frequency_mhz": 100,
+        "distance_m": 1000,
+        "power_w": 1,
+        "tx_gain_dbi": 0,
+        "rx_gain_dbi": 0,
+        "tx_loss_db": 0,
+        "rx_loss_db": 0
+      },
+      "expected": {
+        "path_loss_db": 72.44778322,
+        "tx_power_dbm": 30.0,
+        "received_power_dbm": -42.44778322
+      }
+    },
+    {
+      "id": "log-distance",
+      "model": "log_distance",
+      "inputs": {
+        "distance_m": 1000,
+        "reference_distance_m": 100,
+        "reference_loss_db": 55.77,
+        "exponent": 3,
+        "power_w": 5,
+        "frequency_mhz": 146.52,
+        "tx_gain_dbi": 0,
+        "rx_gain_dbi": 0,
+        "tx_loss_db": 0,
+        "rx_loss_db": 0
+      },
+      "expected": {
+        "path_loss_db": 85.77,
+        "received_power_dbm": -48.78029996
+      }
+    }
+  ]
+}

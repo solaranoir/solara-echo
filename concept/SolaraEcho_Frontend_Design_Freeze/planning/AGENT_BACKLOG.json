@@ -1,0 +1,873 @@
+{
+  "schema_version": "1.0",
+  "milestone": "v0.1",
+  "coordination": {
+    "deduplication": "Reconcile existing issues using original IDs and stable new IDs before creating issues. Preserve completed work and evidence.",
+    "dependency_policy": "Story dependencies authoritative; disjoint file ownership for parallel work; P1 requires owner approval.",
+    "workflow": [
+      "todo",
+      "ready",
+      "in_progress",
+      "review",
+      "done",
+      "blocked"
+    ]
+  },
+  "epics": [
+    {
+      "id": "SE-DF-E00",
+      "wave": 0,
+      "title": "Audit",
+      "stories": [
+        {
+          "id": "SE-DF-S01",
+          "title": "Audit repository and reconcile contracts",
+          "agent": "architecture",
+          "wave": 0,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [],
+          "decision_ids": [
+            "DF-041",
+            "DF-045",
+            "DF-047",
+            "DF-058"
+          ],
+          "tasks": [
+            "Inventory routes, state, API, maps, licensing, CI and existing tickets",
+            "record conflicts, ADRs and owner approval before implementation."
+          ],
+          "acceptance_criteria": [
+            "Inventory routes, state, API, maps, licensing, CI and existing tickets; record conflicts, ADRs and owner approval before implementation."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E01",
+      "wave": 1,
+      "title": "Foundations",
+      "stories": [
+        {
+          "id": "SE-DF-S02",
+          "title": "Freeze scientific API and model contracts",
+          "agent": "scientific",
+          "wave": 1,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S01"
+          ],
+          "decision_ids": [
+            "DF-033",
+            "DF-034",
+            "DF-044",
+            "DF-045",
+            "DF-046"
+          ],
+          "tasks": [
+            "Agree OpenAPI request/response, model registry, versions, units, applicability, errors, WGS84 distance and bearing",
+            "contract fixtures pass."
+          ],
+          "acceptance_criteria": [
+            "Agree OpenAPI request/response, model registry, versions, units, applicability, errors, WGS84 distance and bearing; contract fixtures pass."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S02",
+            "SE-MVP-S03",
+            "SE-MVP-S09",
+            "SE-MVP-S11"
+          ]
+        },
+        {
+          "id": "SE-DF-S04",
+          "title": "Establish tokens and component gallery",
+          "agent": "instrument-ui",
+          "wave": 1,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S01"
+          ],
+          "decision_ids": [
+            "DF-001",
+            "DF-002",
+            "DF-003",
+            "DF-004",
+            "DF-005",
+            "DF-006",
+            "DF-007",
+            "DF-028",
+            "DF-042"
+          ],
+          "tasks": [
+            "Tokenized dark-first theme, light-ready semantics, reusable primitives and isolated gallery",
+            "verify contrast and reduced motion."
+          ],
+          "acceptance_criteria": [
+            "Tokenized dark-first theme, light-ready semantics, reusable primitives and isolated gallery; verify contrast and reduced motion."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": []
+        },
+        {
+          "id": "SE-DF-S05",
+          "title": "Implement canonical scenario reducer",
+          "agent": "integration",
+          "wave": 1,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S02"
+          ],
+          "decision_ids": [
+            "DF-022",
+            "DF-026",
+            "DF-043",
+            "DF-046"
+          ],
+          "tasks": [
+            "Single canonical scenario",
+            "draft edits separate",
+            "bounded undo/redo",
+            "separate resets",
+            "no rounding on display changes."
+          ],
+          "acceptance_criteria": [
+            "Single canonical scenario; draft edits separate; bounded undo/redo; separate resets; no rounding on display changes."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": []
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E02",
+      "wave": 2,
+      "title": "Instruments and backend",
+      "stories": [
+        {
+          "id": "SE-DF-S03",
+          "title": "Implement or reconcile physics backend",
+          "agent": "backend",
+          "wave": 2,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S02"
+          ],
+          "decision_ids": [
+            "DF-030",
+            "DF-031",
+            "DF-044",
+            "DF-046",
+            "DF-052"
+          ],
+          "tasks": [
+            "FSPL, log-distance and link budget match independent fixtures",
+            "reject invalid domains",
+            "expose signed contributions and authoritative metadata."
+          ],
+          "acceptance_criteria": [
+            "FSPL, log-distance and link budget match independent fixtures; reject invalid domains; expose signed contributions and authoritative metadata."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S03",
+            "SE-MVP-S04",
+            "SE-MVP-S05",
+            "SE-MVP-S06",
+            "SE-MVP-S07",
+            "SE-MVP-S08",
+            "SE-MVP-S09",
+            "SE-MVP-S10",
+            "SE-MVP-S11"
+          ]
+        },
+        {
+          "id": "SE-DF-S06",
+          "title": "Build frequency and power instruments",
+          "agent": "instrument-ui",
+          "wave": 2,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S04",
+            "SE-DF-S05"
+          ],
+          "decision_ids": [
+            "DF-017",
+            "DF-018",
+            "DF-022",
+            "DF-027"
+          ],
+          "tasks": [
+            "Rotary frequency and log power controls synchronize with exact entry and presets",
+            "keyboard/touch alternatives and W/dBm display pass."
+          ],
+          "acceptance_criteria": [
+            "Rotary frequency and log power controls synchronize with exact entry and presets; keyboard/touch alternatives and W/dBm display pass."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S14"
+          ]
+        },
+        {
+          "id": "SE-DF-S07",
+          "title": "Build paired gain and model instruments",
+          "agent": "instrument-ui",
+          "wave": 2,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S04",
+            "SE-DF-S05"
+          ],
+          "decision_ids": [
+            "DF-019",
+            "DF-021",
+            "DF-022",
+            "DF-027"
+          ],
+          "tasks": [
+            "Gain controls and illustrated model cards use registry constraints",
+            "precision input synchronized",
+            "unsupported model parameters not submitted."
+          ],
+          "acceptance_criteria": [
+            "Gain controls and illustrated model cards use registry constraints; precision input synchronized; unsupported model parameters not submitted."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S14"
+          ]
+        },
+        {
+          "id": "SE-DF-S08",
+          "title": "Build workspace shell and navigation",
+          "agent": "architecture",
+          "wave": 2,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S04",
+            "SE-DF-S05"
+          ],
+          "decision_ids": [
+            "DF-008",
+            "DF-009",
+            "DF-010",
+            "DF-011",
+            "DF-012",
+            "DF-013",
+            "DF-016"
+          ],
+          "tasks": [
+            "Map-first adaptive workspace, four clusters, three deck states, focus mode and constrained customization",
+            "focus restored on exit."
+          ],
+          "acceptance_criteria": [
+            "Map-first adaptive workspace, four clusters, three deck states, focus mode and constrained customization; focus restored on exit."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E03",
+      "wave": 3,
+      "title": "Geography and integration",
+      "stories": [
+        {
+          "id": "SE-DF-S09",
+          "title": "Integrate geographic workspace",
+          "agent": "geographic-ui",
+          "wave": 3,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S02",
+            "SE-DF-S08"
+          ],
+          "decision_ids": [
+            "DF-020",
+            "DF-029",
+            "DF-047"
+          ],
+          "tasks": [
+            "Real attributed basemap, explicit TX/RX placement, drag and exact coordinate alternatives",
+            "neutral geodesic connector",
+            "no LOS claims."
+          ],
+          "acceptance_criteria": [
+            "Real attributed basemap, explicit TX/RX placement, drag and exact coordinate alternatives; neutral geodesic connector; no LOS claims."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S15"
+          ]
+        },
+        {
+          "id": "SE-DF-S10",
+          "title": "Integrate prediction request lifecycle",
+          "agent": "integration",
+          "wave": 3,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S03",
+            "SE-DF-S05"
+          ],
+          "decision_ids": [
+            "DF-023",
+            "DF-024",
+            "DF-044",
+            "DF-045",
+            "DF-048"
+          ],
+          "tasks": [
+            "Manual default, debounced live mode, cancel superseded requests, reject stale revision/request responses, preserve scenario on timeout and retry."
+          ],
+          "acceptance_criteria": [
+            "Manual default, debounced live mode, cancel superseded requests, reject stale revision/request responses, preserve scenario on timeout and retry."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E04",
+      "wave": 4,
+      "title": "Scientific analysis",
+      "stories": [
+        {
+          "id": "SE-DF-S11",
+          "title": "Build telemetry and signal journey",
+          "agent": "analysis-ui",
+          "wave": 4,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S08",
+            "SE-DF-S10"
+          ],
+          "decision_ids": [
+            "DF-030",
+            "DF-031",
+            "DF-033",
+            "DF-034"
+          ],
+          "tasks": [
+            "Four headline measurements and six cumulative stages with signed dB contributions",
+            "accessible table",
+            "model metadata and limitations visible."
+          ],
+          "acceptance_criteria": [
+            "Four headline measurements and six cumulative stages with signed dB contributions; accessible table; model metadata and limitations visible."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S15"
+          ]
+        },
+        {
+          "id": "SE-DF-S12",
+          "title": "Build independent distance explorer",
+          "agent": "analysis-ui",
+          "wave": 4,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S02",
+            "SE-DF-S10",
+            "SE-DF-S11"
+          ],
+          "decision_ids": [
+            "DF-025",
+            "DF-032",
+            "DF-044",
+            "DF-052"
+          ],
+          "tasks": [
+            "Log-distance axis, optional comparison overlay, valid domain only",
+            "local previews labeled and verified",
+            "never mutate primary scenario."
+          ],
+          "acceptance_criteria": [
+            "Log-distance axis, optional comparison overlay, valid domain only; local previews labeled and verified; never mutate primary scenario."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S15"
+          ]
+        },
+        {
+          "id": "SE-DF-S13",
+          "title": "Implement model transparency and future extension points",
+          "agent": "scientific",
+          "wave": 4,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S10",
+            "SE-DF-S11"
+          ],
+          "decision_ids": [
+            "DF-033",
+            "DF-034",
+            "DF-036",
+            "DF-037"
+          ],
+          "tasks": [
+            "Show model version, assumptions, applicability, calibration and references",
+            "no fabricated confidence or advanced overlays",
+            "pattern lab absent from P0."
+          ],
+          "acceptance_criteria": [
+            "Show model version, assumptions, applicability, calibration and references; no fabricated confidence or advanced overlays; pattern lab absent from P0."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E05",
+      "wave": 5,
+      "title": "Continuity and content",
+      "stories": [
+        {
+          "id": "SE-DF-S14",
+          "title": "Implement local continuity and privacy",
+          "agent": "integration",
+          "wave": 5,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S05",
+            "SE-DF-S08"
+          ],
+          "decision_ids": [
+            "DF-015",
+            "DF-026",
+            "DF-049",
+            "DF-056"
+          ],
+          "tasks": [
+            "Versioned validated storage, migrations, retention toggle and clearing",
+            "corrupt data recovery",
+            "predictions and history session-only."
+          ],
+          "acceptance_criteria": [
+            "Versioned validated storage, migrations, retention toggle and clearing; corrupt data recovery; predictions and history session-only."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": []
+        },
+        {
+          "id": "SE-DF-S15",
+          "title": "Create Field Guide and demonstrations",
+          "agent": "documentation",
+          "wave": 5,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S02",
+            "SE-DF-S08"
+          ],
+          "decision_ids": [
+            "DF-014",
+            "DF-038",
+            "DF-040"
+          ],
+          "tasks": [
+            "Five editable synthetic scenarios with objectives and expected behavior",
+            "contextual guide links",
+            "no empirical claims."
+          ],
+          "acceptance_criteria": [
+            "Five editable synthetic scenarios with objectives and expected behavior; contextual guide links; no empirical claims."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S17"
+          ]
+        },
+        {
+          "id": "SE-DF-S16",
+          "title": "Implement reproducible exports",
+          "agent": "integration",
+          "wave": 5,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S10",
+            "SE-DF-S11"
+          ],
+          "decision_ids": [
+            "DF-039",
+            "DF-046",
+            "DF-049"
+          ],
+          "tasks": [
+            "Versioned JSON and copy summary bind exact scenario to matching backend result",
+            "stale export blocked",
+            "coordinate privacy notice."
+          ],
+          "acceptance_criteria": [
+            "Versioned JSON and copy summary bind exact scenario to matching backend result; stale export blocked; coordinate privacy notice."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": []
+        },
+        {
+          "id": "SE-DF-S17",
+          "title": "Implement privacy-safe diagnostics and security",
+          "agent": "release",
+          "wave": 5,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S09",
+            "SE-DF-S10",
+            "SE-DF-S14"
+          ],
+          "decision_ids": [
+            "DF-055",
+            "DF-056"
+          ],
+          "tasks": [
+            "Structured events without coordinates or payloads",
+            "validate untrusted data",
+            "review dependency licenses and secrets",
+            "document map quota and rate limits."
+          ],
+          "acceptance_criteria": [
+            "Structured events without coordinates or payloads; validate untrusted data; review dependency licenses and secrets; document map quota and rate limits."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": []
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E06",
+      "wave": 6,
+      "title": "Release hardening",
+      "stories": [
+        {
+          "id": "SE-DF-S18",
+          "title": "Verify accessibility and responsive visual baselines",
+          "agent": "qa",
+          "wave": 6,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S06",
+            "SE-DF-S07",
+            "SE-DF-S09",
+            "SE-DF-S11",
+            "SE-DF-S12",
+            "SE-DF-S14",
+            "SE-DF-S15",
+            "SE-DF-S16"
+          ],
+          "decision_ids": [
+            "DF-013",
+            "DF-027",
+            "DF-050",
+            "DF-053",
+            "DF-054"
+          ],
+          "tasks": [
+            "Keyboard and touch workflows, screen reader manual checks, axe, 320px layout, deterministic screenshots and real-device smoke evidence."
+          ],
+          "acceptance_criteria": [
+            "Keyboard and touch workflows, screen reader manual checks, axe, 320px layout, deterministic screenshots and real-device smoke evidence."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S16"
+          ]
+        },
+        {
+          "id": "SE-DF-S19",
+          "title": "Verify scientific and integration regression",
+          "agent": "qa",
+          "wave": 6,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S03",
+            "SE-DF-S10",
+            "SE-DF-S12",
+            "SE-DF-S16",
+            "SE-DF-S17"
+          ],
+          "decision_ids": [
+            "DF-044",
+            "DF-048",
+            "DF-052",
+            "DF-056"
+          ],
+          "tasks": [
+            "Shared fixtures, malformed response, stale race, timeout, storage corruption, export precision and backend contract tests pass."
+          ],
+          "acceptance_criteria": [
+            "Shared fixtures, malformed response, stale race, timeout, storage corruption, export precision and backend contract tests pass."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S11",
+            "SE-MVP-S12",
+            "SE-MVP-S13",
+            "SE-MVP-S16"
+          ]
+        },
+        {
+          "id": "SE-DF-S20",
+          "title": "Measure performance and enforce release gates",
+          "agent": "release",
+          "wave": 6,
+          "priority": "P0",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S18",
+            "SE-DF-S19"
+          ],
+          "decision_ids": [
+            "DF-051",
+            "DF-057",
+            "DF-059",
+            "DF-060"
+          ],
+          "tasks": [
+            "CI, preview smoke, performance measurements, bundle budget, rollback rehearsal and owner approval recorded",
+            "no unresolved high severity defects."
+          ],
+          "acceptance_criteria": [
+            "CI, preview smoke, performance measurements, bundle budget, rollback rehearsal and owner approval recorded; no unresolved high severity defects."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p0"
+          ],
+          "reconciles_original_story_ids": [
+            "SE-MVP-S18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SE-DF-E07",
+      "wave": 7,
+      "title": "Optional comparison",
+      "stories": [
+        {
+          "id": "SE-DF-S21",
+          "title": "Optional immutable A/B comparison",
+          "agent": "analysis-ui",
+          "wave": 7,
+          "priority": "P1",
+          "status": "todo",
+          "depends_on": [
+            "SE-DF-S16",
+            "SE-DF-S20"
+          ],
+          "decision_ids": [
+            "DF-035"
+          ],
+          "tasks": [
+            "Owner authorizes P1",
+            "two fresh immutable snapshots, B minus A in dB, differences and versioned JSON",
+            "independent acceptance."
+          ],
+          "acceptance_criteria": [
+            "Owner authorizes P1; two fresh immutable snapshots, B minus A in dB, differences and versioned JSON; independent acceptance."
+          ],
+          "evidence_required": [
+            "PR and relevant automated tests",
+            "reviewed acceptance evidence"
+          ],
+          "labels": [
+            "solaraecho",
+            "design-freeze",
+            "p1"
+          ],
+          "reconciles_original_story_ids": []
+        }
+      ]
+    }
+  ]
+}

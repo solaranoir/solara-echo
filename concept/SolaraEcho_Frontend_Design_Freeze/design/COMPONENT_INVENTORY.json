@@ -1,0 +1,142 @@
+[
+  {
+    "name": "RotaryDial",
+    "layer": "primitive",
+    "inputs": "value, bounds, step, unit",
+    "behavior": "commit, keyboard, pointer, exact input",
+    "scope": "P0"
+  },
+  {
+    "name": "DigitalReadout",
+    "layer": "primitive",
+    "inputs": "value, unit, freshness",
+    "behavior": "accessible formatted value",
+    "scope": "P0"
+  },
+  {
+    "name": "PrecisionInput",
+    "layer": "primitive",
+    "inputs": "canonical value, constraints",
+    "behavior": "draft, validate, commit",
+    "scope": "P0"
+  },
+  {
+    "name": "LogarithmicSlider",
+    "layer": "primitive",
+    "inputs": "positive watts, bounds",
+    "behavior": "commit, keyboard, exact input",
+    "scope": "P0"
+  },
+  {
+    "name": "FrequencyTuner",
+    "layer": "composition",
+    "inputs": "frequency_hz, steps",
+    "behavior": "commit, preset",
+    "scope": "P0"
+  },
+  {
+    "name": "PowerInstrument",
+    "layer": "composition",
+    "inputs": "watts",
+    "behavior": "commit; W/dBm",
+    "scope": "P0"
+  },
+  {
+    "name": "GainDial",
+    "layer": "composition",
+    "inputs": "role, gain_dbi",
+    "behavior": "commit",
+    "scope": "P0"
+  },
+  {
+    "name": "StationEditor",
+    "layer": "composition",
+    "inputs": "role, coordinates, gain, loss",
+    "behavior": "commit, place",
+    "scope": "P0"
+  },
+  {
+    "name": "ModelSelector",
+    "layer": "composition",
+    "inputs": "registry, model, parameters",
+    "behavior": "select, commit",
+    "scope": "P0"
+  },
+  {
+    "name": "EchoMap",
+    "layer": "composition",
+    "inputs": "stations, path, placement mode",
+    "behavior": "place, drag, fit",
+    "scope": "P0"
+  },
+  {
+    "name": "PredictionSummary",
+    "layer": "composition",
+    "inputs": "result, freshness",
+    "behavior": "four measurements",
+    "scope": "P0"
+  },
+  {
+    "name": "SignalJourney",
+    "layer": "composition",
+    "inputs": "link budget",
+    "behavior": "six stages and table",
+    "scope": "P0"
+  },
+  {
+    "name": "DistanceExplorer",
+    "layer": "composition",
+    "inputs": "model, hypothetical distance",
+    "behavior": "independent preview",
+    "scope": "P0"
+  },
+  {
+    "name": "ModelDetails",
+    "layer": "composition",
+    "inputs": "metadata, warnings",
+    "behavior": "show assumptions",
+    "scope": "P0"
+  },
+  {
+    "name": "EchoWorkspace",
+    "layer": "workspace",
+    "inputs": "scenario, workspace state",
+    "behavior": "orchestrate",
+    "scope": "P0"
+  },
+  {
+    "name": "AnalyticalDeck",
+    "layer": "workspace",
+    "inputs": "result, deck state",
+    "behavior": "collapse, summary, expand",
+    "scope": "P0"
+  },
+  {
+    "name": "ObservatoryMode",
+    "layer": "workspace",
+    "inputs": "focus state",
+    "behavior": "enter, exit, restore focus",
+    "scope": "P0"
+  },
+  {
+    "name": "FieldGuide",
+    "layer": "workspace",
+    "inputs": "static content",
+    "behavior": "navigate",
+    "scope": "P0"
+  },
+  {
+    "name": "ComparisonLab",
+    "layer": "workspace",
+    "inputs": "immutable snapshots",
+    "behavior": "capture, compare, export",
+    "scope": "P1"
+  },
+  {
+    "name": "PatternLab",
+    "layer": "workspace",
+    "inputs": "illustrative pattern",
+    "behavior": "orientation, probe",
+    "scope": "v0.2"
+  }
+]

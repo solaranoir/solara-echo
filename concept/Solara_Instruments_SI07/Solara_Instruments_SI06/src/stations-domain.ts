@@ -1,0 +1,9 @@
+export type Coordinates={latitude:number;longitude:number};
+export type Station={coordinates:Coordinates;gainDbi:number;feedlineLossDb:number};
+export type Role='TX'|'RX';
+export type Stations={TX:Station;RX:Station};
+export const validCoordinates=(p:Coordinates)=>Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)&&Math.abs(p.latitude)<=90&&Math.abs(p.longitude)<=180;
+export const validLoss=(v:number)=>Number.isFinite(v)&&v>=0&&v<=100;
+export const coincident=(a:Coordinates,b:Coordinates)=>a.latitude===b.latitude&&(Math.abs(a.latitude)===90||((a.longitude-b.longitude)%360===0));
+export const swapLocations=(s:Stations):Stations=>({TX:{...s.TX,coordinates:{...s.RX.coordinates}},RX:{...s.RX,coordinates:{...s.TX.coordinates}}});
+export const initialStations=():Stations=>({TX:{coordinates:{latitude:36.1,longitude:-115.2},gainDbi:0,feedlineLossDb:.5},RX:{coordinates:{latitude:36.145,longitude:-115.2},gainDbi:0,feedlineLossDb:.5}});

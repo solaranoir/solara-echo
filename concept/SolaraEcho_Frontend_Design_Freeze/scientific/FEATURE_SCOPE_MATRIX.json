@@ -1,0 +1,35 @@
+{
+  "P0": [
+    "geographic workspace",
+    "instruments",
+    "FSPL and log-distance",
+    "four readouts",
+    "signal journey",
+    "distance explorer",
+    "model transparency",
+    "manual/live requests",
+    "local continuity and undo",
+    "JSON and summary",
+    "Field Guide",
+    "five demonstrations"
+  ],
+  "P1": [
+    "two-scenario comparison"
+  ],
+  "v0.2": [
+    "isolated pattern laboratory",
+    "scenario import",
+    "named local collections",
+    "expanded sensitivity"
+  ],
+  "future": [
+    "terrain",
+    "calibration",
+    "coverage",
+    "urban/indoor",
+    "directional antenna integration",
+    "uncertainty",
+    "ray tracing",
+    "ML"
+  ]
+}
