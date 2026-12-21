@@ -1,0 +1,18 @@
+# SolaraEcho Architecture Decision Records (ADRs)
+
+This directory records architectural decisions for **SolaraEcho**, following the ADR
+structure and lifecycle conventions established in
+[Radio Atlas (`docs/adr/`)](https://github.com/solaranoir/radio-atlas/tree/main/docs/adr).
+
+## ADR Index
+
+| ADR | Radio Atlas Mapping | Decision | Status | Story |
+| --- | --- | --- | --- | --- |
+| [ADR-001](adr-001-radio-atlas-integration-audit.md) | ADR-012 (upon integration) | Radio Atlas Integration Points, Reusable Infrastructure, and Convention Alignment | Proposed | `SE-MVP-S01` (#2) |
+
+## Lifecycle States
+
+- **Proposed**: Under review pending design-freeze or owner approval.
+- **Accepted**: Approved and in force.
+- **Superseded**: Replaced by a newer ADR.
+- **Deprecated**: No longer recommended.
