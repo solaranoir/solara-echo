@@ -2,99 +2,133 @@
 
 **Terrestrial propagation intelligence for Radio Atlas**
 
-SolaraEcho is a planned scientific computing module for predicting radio path loss and theoretical received power. It combines established propagation equations, reproducible experiments and eventually measurement-driven model refinement to help investigate where radio signals may travel and why predictions differ from observations.
+SolaraEcho is a stateless scientific computing module for predicting terrestrial radio path
+loss and theoretical received power. It combines established analytical propagation
+equations, independent fixture verification, reproducible evaluation metrics, and a
+Terrestrial Observatory interface designed for seamless integration with
+[SolaraSphere: Radio Atlas](https://github.com/solaranoir/radio-atlas).
 
-> **Status:** Planning / proposed v0.1 milestone. Features below are targets, not claims of completed implementation.
+> **Status:** `v0.1 — Terrestrial Propagation Laboratory` MVP implemented (Epics
+> `SE-MVP-E01` through `SE-MVP-E06`). Validates mathematical implementation against
+> independent analytical fixtures; **not** empirically field-calibrated. Production
+> deployment requires explicit owner approval.
 
 ## v0.1 — Terrestrial Propagation Laboratory
 
-The reduced-scope MVP establishes a testable analytical engine within Radio Atlas before introducing terrain, calibrated measurements or machine learning.
+- **Analytical physics engine:** ITU-R P.525 Free-Space Path Loss (`fspl@0.1.0`) using exact
+  SI speed of light (`c = 299,792,458 m/s`) and configurable Log-Distance baseline
+  (`log_distance@0.1.0`) with deterministic mean default and reproducible seeded shadowing.
+- **WGS84 geodesy & link budget:** Vincenty ellipsoidal inverse distance with antimeridian
+  wrapping and near-antipodal spherical fallback, explicit `dBm` / `dBi` / `dB` link budgets,
+  and `W ↔ dBm` power conversion utilities.
+- **Versioned contracts & API:** Immutable Pydantic v2 schemas (`schema_version = "0.1"`),
+  `PropagationModel` protocol, deterministic `ModelRegistry`, shared `PredictionService`,
+  and stateless FastAPI endpoints (`GET /api/v1/solaraecho/models`,
+  `POST /api/v1/solaraecho/predict`).
+- **Evaluation & reliability:** Independent closed-form analytical fixture suite
+  (`analytical_fixtures_v0_1.json`), MAE / RMSE / signed bias harness with empty/missing-data
+  semantics and spatial holdout grouping (`geographic_group`), plus end-to-end integration
+  and repeatability tests.
+- **Radio Atlas Observatory interface:** React 19 + TypeScript interface under
+  `frontend/src/solaraecho/` (`#/solaraecho`) built from Prototype v4 and Design Freeze v1.0
+  tokens/assets, with rotary instruments, geometric coordinate path view, six-stage signal
+  journey, model transparency panel, distance explorer, and A/B scenario comparison.
+- **Stateless operation:** Zero new databases, workers, GPUs, SDR hardware, or external
+  datasets.
 
-- Free-space path loss (FSPL) and configurable log-distance models.
-- WGS84 geodesic distance (proposed), explicit link budgets and canonical units.
-- Versioned model registry, prediction service and model-discovery API.
-- Independent analytical fixtures and evaluation metrics (MAE, RMSE and signed bias).
-- Minimal Radio Atlas interface for prediction inputs, results and geometric path visualization.
-- Stateless operation without new databases, GPU infrastructure or external datasets.
+### Example analytical result
 
-### Example experiment
-
-For a 5 W transmitter at 146.52 MHz, separated from a receiver by 5 km, with zero antenna gains and additional losses:
+For a 5 W transmitter (`36.99 dBm`) at `146.52 MHz`, separated from a receiver by `5.00 km`,
+with zero antenna gains and zero additional losses:
 
 | Quantity | Analytical result |
-|---|---:|
-| Transmit power | 36.99 dBm |
-| Free-space path loss | 89.75 dB |
-| Ideal received power | −52.76 dBm |
+| --- | ---: |
+| Transmit power | `36.99 dBm` |
+| Free-space path loss (exact SI `c`) | `89.75 dB` |
+| Ideal received power | `−52.76 dBm` |
 
-Values are illustrative, using the speed-of-light form of FSPL. They do not establish real-world reachability.
+Values validate analytical implementation only; they do not establish real-world
+reachability, terrain clearance, or coverage.
 
 ## Scientific foundations
 
 ```text
-FSPL = 20 log10(4πdf/c)
-PL(d) = PL(d0) + 10n log10(d/d0) + Xσ
-Pr = Pt + Gt + Gr − PL − additional_losses
+FSPL  = 20 log10(4πdf/c)                 (c = 299,792,458 m/s, ITU-R P.525)
+PL(d) = PL(d0) + 10n log10(d/d0) + Xσ    (d >= d0, d0 > 0, n > 0; Xσ = 0 default)
+Pr    = Pt + Gt + Gr − PL − additional_losses
 ```
 
-Use meters, hertz, dBm, dBi and dB internally. Log-distance parameters must be explicit; shadowing is zero by default, with optional reproducible seeded realizations. FSPL assumes ideal unobstructed far-field propagation. A geodesic connecting line is not a simulated ray trajectory. Model input limits do not establish empirical accuracy.
+Internal core units are meters (`m`), hertz (`Hz`), `dBm`, `dBi`, and `dB`. Log-distance
+parameters are explicit caller assumptions, not fitted environmental properties. A geometric
+connecting line is never a simulated ray trajectory.
 
-## Proposed architecture
+## Implemented architecture (Radio Atlas aligned — ADR-001)
 
 ```text
-Radio Atlas UI → FastAPI routes → prediction service
-                                  ├── model registry
-                                  ├── propagation models
-                                  └── geodesy / units / link budget
-Independent evaluation harness → scientific core
+frontend/src/solaraecho/ (and src/api/solaraecho.ts)
+        │  GET  /api/v1/solaraecho/models
+        │  POST /api/v1/solaraecho/predict
+        ▼
+backend/app/api/routes/solaraecho.py → PredictionService
+                                        ├── ModelRegistry & PropagationModel protocol
+                                        ├── models/ (fspl, log_distance)
+                                        └── geodesy (WGS84) / link_budget / schemas
+backend/app/solaraecho/evaluation/   → independent analytical fixtures & MAE/RMSE/bias harness
 ```
 
-The proposed module boundaries are `backend/app/solaraecho/`, `backend/tests/solaraecho/` and `frontend/src/features/solaraecho/`. Reuse existing repository conventions after audit. Proposed endpoints under the existing API prefix: `GET /solaraecho/models` and `POST /solaraecho/predict`.
+## Quick start and verification commands
 
-## Development roadmap
+### Backend (`Python >=3.12`)
 
-| Phase | Scope | v0.1 treatment |
-|---|---|---|
-| 1 | Foundation and contracts | Core scope |
-| 2 | Physics-based MVP | Partial; terrain deferred |
-| 3 | Real-world data pipeline | Evaluation scaffolding |
-| 4 | Urban and indoor modeling | Deferred |
-| 5 | ML-assisted prediction | Deferred |
-| 6 | Visualization and experiments | Minimal UI pulled forward |
-| 7 | Operational readiness | Basic release checks |
+```bash
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -e ".[dev]" uvicorn
 
-The proposed v0.1 estimate is 10–17 focused developer-days, subject to repository audit. The original roadmap estimates 12–20 focused developer-weeks for the broader project.
+# Quality gates & smoke check
+ruff check .
+ruff format --check .
+mypy .
+pytest
+python scripts/smoke_test.py
 
-## Getting started
+# Run stateless API server locally
+uvicorn app.main:app --reload --port 8000
+```
 
-1. Review the roadmap, MVP brief, backlog and agent reference listed below.
-2. Audit the Radio Atlas repository for existing dependencies, routes, map components, CI and deployment conventions.
-3. Obtain approval of the scientific and architectural design freeze.
-4. Execute the backlog in dependency order, with independent verification of scientific calculations.
-5. Use the parent repository's documented setup and test commands. Exact commands are not specified here because the current implementation has not been audited.
+### Frontend (`Node 22+`)
 
-Expected tooling: Python, FastAPI, Pydantic, pytest and existing lint/type-check tooling; GeographicLib and Hypothesis are proposed additions subject to approval.
+```bash
+cd frontend
+npm ci
 
-## Quality and release criteria
+# Quality gates (85% coverage thresholds)
+npm run lint
+npm run build
+npm run test:ci
 
-- Independently calculated fixtures and mathematical invariants pass.
-- Invalid/nonfinite inputs and unsupported models fail explicitly.
-- Responses include model version, parameters, units, assumptions and warnings.
-- End-to-end prediction workflow and existing CI/smoke tests pass.
-- No claim of empirical accuracy before calibrated observations and independent spatial holdouts exist.
+# Run Observatory dev server locally
+npm run dev
+```
 
-## Scope boundaries
+## Scope boundaries (v0.1)
 
-No HF skywave prediction, terrain clearance, coverage guarantees, AoA inference, ray tracing, ML or prediction persistence in v0.1. Future SolaraSignal detection summaries may support research, but are not automatically calibrated path-loss observations.
+No HF skywave prediction, terrain clearance / Fresnel modeling, coverage guarantees, AoA
+inference, ray tracing, ML residual corrections, Antenna Pattern Laboratory (`DF-036`), or
+prediction persistence in v0.1.
 
-## Project documentation
+## Documentation index
 
-Locate these planning artifacts in the project documentation directory (final paths to be reconciled with the repository):
-
-- `SolaraEcho_Development_Roadmap.pdf`
-- `SolaraEcho_MVP_Brief.md`
-- `SolaraEcho_MVP_Backlog.json`
-- `SolaraEcho_MVP_Agent_Reference.md`
+- **Usage & limitations:** [docs/usage_and_scientific_limitations.md](docs/usage_and_scientific_limitations.md)
+- **Release readiness & handoff:** [docs/release_readiness_v0_1.md](docs/release_readiness_v0_1.md)
+- **Architecture Decision Records:** [docs/adr/README.md](docs/adr/README.md) · [ADR-001](docs/adr/adr-001-radio-atlas-integration-audit.md)
+- **Backend specifications:**
+  - [SolaraEcho_Contracts.md](backend/docs/architecture/SolaraEcho_Contracts.md)
+  - [SolaraEcho_Physics_Engine.md](backend/docs/architecture/SolaraEcho_Physics_Engine.md)
+  - [SolaraEcho_API.md](backend/docs/api/SolaraEcho_API.md)
+  - [SolaraEcho_Analytical_Fixtures.md](backend/docs/architecture/SolaraEcho_Analytical_Fixtures.md)
+  - [SolaraEcho_Evaluation_Harness.md](backend/docs/architecture/SolaraEcho_Evaluation_Harness.md)
+- **Planning artifacts:** `SolaraEcho_Development_Roadmap.pdf`, `SolaraEcho_MVP_Brief.md`, `SolaraEcho_MVP_Backlog.json`
 
 ## References
 
@@ -106,4 +140,6 @@ Locate these planning artifacts in the project documentation directory (final pa
 
 ## Contributing and licensing
 
-Link changes to backlog story IDs, document assumptions and provide acceptance evidence. Scope expansion and production deployment require owner approval. Follow Radio Atlas contribution and licensing policies; no independent license is asserted here.
+Link changes to backlog story IDs, document assumptions, and provide acceptance evidence.
+Scope expansion and production deployment require owner approval. Follow Radio Atlas
+contribution and licensing policies; no independent license is asserted here.
