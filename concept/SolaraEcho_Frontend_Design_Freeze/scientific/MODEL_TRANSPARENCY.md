@@ -1,0 +1,3 @@
+# Model transparency
+
+Every prediction shows model ID/version, actual parameters, assumptions, applicability, reference and calibration status. FSPL = 20 log10(4πdf/c), c=299792458 m/s. Log-distance = L0 + 10n log10(d/d0), explicit reference loss and exponent. Link budget = TX dBm − TX loss + TX gain − path loss + RX gain − RX loss. FSPL assumes ideal spreading; geodesic distance approximates path distance. No terrain, diffraction, vegetation, buildings, multipath, HF skywave or measured reliability. Log-distance uncalibrated unless evidence exists. Unsupported conditions explicit; no confidence intervals until validated.

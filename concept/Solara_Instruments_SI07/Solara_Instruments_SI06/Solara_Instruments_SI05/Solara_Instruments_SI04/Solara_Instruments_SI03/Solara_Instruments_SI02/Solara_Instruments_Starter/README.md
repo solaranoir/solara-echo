@@ -1,0 +1,8 @@
+# Solara Instruments starter v0.1
+First implementation slice for a greenfield SolaraEcho repository. Controlled React/TypeScript primitives and RF compositions, with Vite gallery. Copy into a temporary frontend workspace or use as initial frontend directory. Run `npm install`, `npm run dev`, `npm test`, `npm run build`. Commit the generated lockfile after dependency review. No production API or map integration.
+
+## Design traceability
+DF-017 frequency, DF-018 power, DF-019 gain, DF-022 precision, DF-027 accessible alternatives, DF-028 local reusable primitives, DF-042 gallery, DF-046 units. Tokens copied from approved freeze. Bounds are provisional: frequency 30 MHz–3 GHz; gain −20–30 dBi; slider 0.1–100 W; exact power 1 µW–100 W. The gallery uses Hz precision entry. Exact values outside slider range remain canonical; slider thumb clamps visually. No authoritative prediction. Reset is gallery-only, not production undo.
+
+## Verification and next steps
+Pure unit functions smoke-tested with standalone TypeScript compilation and Node assertions. React dependencies are not installed in the creation environment; full build, Vitest, browser and accessibility checks remain pending. Add component tests for pointer cancellation, one commit per drag, keyboard, exact invalid draft, external state changes, slider keyboard and touch, disabled states, 320px layout and contrast. Review draft behavior on external scenario changes and assistive technology slider events before release. Add production scenario reducer and history, model registry constraints, API contracts, then geographic and analytical compositions. No issue creation or repository modification performed.

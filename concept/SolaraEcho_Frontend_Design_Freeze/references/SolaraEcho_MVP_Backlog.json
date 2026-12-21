@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0",
+  "project": "SolaraEcho",
+  "milestone": "v0.1 Terrestrial Propagation Laboratory",
+  "source": "SolaraEcho Development Roadmap, October 2026; reduced-scope MVP proposal",
+  "assumptions": [
+    "Reuse existing Radio Atlas stack and repository conventions after audit",
+    "No new database, GPU, SDR or external dataset required",
+    "No terrain, ray tracing, HF skywave or ML in v0.1"
+  ],
+  "coordination": {
+    "issue_creation": "Create epics then stories; use stable IDs for deduplication and link dependencies after creation. Do not create duplicate issues on rerun.",
+    "execution": "Story dependencies are authoritative; epic dependencies summarize major gates and do not prevent ready stories from starting. Run independent stories in parallel only when file ownership is disjoint.",
+    "workflow": [
+      "todo",
+      "ready",
+      "in_progress",
+      "review",
+      "done",
+      "blocked"
+    ],
+    "definition_of_done": [
+      "Acceptance criteria satisfied",
+      "Tests and lint pass",
+      "PR reviewed",
+      "Evidence and documentation linked",
+      "No scope expansion without owner approval"
+    ],
+    "blocker_policy": "Record blocker and affected IDs; do not invent missing contracts or mark blocked work complete.",
+    "release_policy": "Owner approves production deployment; coordinator records evidence and does not claim empirical accuracy."
+  },
+  "epics": [
+    {
+      "id": "SE-MVP-E01",
+      "title": "Foundation and contracts",
+      "source_roadmap_stories": "SE-001",
+      "depends_on": [],
+      "stories": [
+        {
+          "id": "SE-MVP-S01",
+          "title": "Audit existing Radio Atlas integration points",
+          "depends_on": [],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Inspect backend routing, configuration, test conventions and frontend navigation",
+            "Record reusable infrastructure and conflicts in an ADR"
+          ],
+          "acceptance_criteria": [
+            "Existing conventions and integration points documented; no unrelated refactor"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S02",
+          "title": "Define prediction schemas",
+          "depends_on": [
+            "SE-MVP-S01"
+          ],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Define TX/RX coordinates, frequency MHz, power dBm, gains dBi and losses dB",
+            "Validate finite values, coordinate ranges, positive frequency and distance",
+            "Define versioned response, assumptions and unsupported metrics"
+          ],
+          "acceptance_criteria": [
+            "Invalid inputs rejected; unit semantics documented; schema tests pass"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S03",
+          "title": "Implement model protocol and registry",
+          "depends_on": [
+            "SE-MVP-S02"
+          ],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Define PropagationModel protocol and capability metadata",
+            "Register model identifiers and versions; define applicability and errors"
+          ],
+          "acceptance_criteria": [
+            "Unknown model rejected; registry deterministic; protocol tested"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-MVP-E02",
+      "title": "Physics engine",
+      "source_roadmap_stories": "SE-002, SE-003, SE-004",
+      "depends_on": [
+        "SE-MVP-E01"
+      ],
+      "stories": [
+        {
+          "id": "SE-MVP-S04",
+          "title": "Implement geodesic distance",
+          "depends_on": [
+            "SE-MVP-S02"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Use existing geodesic utility or documented great-circle calculation",
+            "Handle antimeridian and coincident coordinates"
+          ],
+          "acceptance_criteria": [
+            "Known distance fixtures pass; zero distance rejected for prediction"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S05",
+          "title": "Implement free-space path loss",
+          "depends_on": [
+            "SE-MVP-S03",
+            "SE-MVP-S04"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Implement FSPL with km and MHz",
+            "Document unobstructed far-field assumptions and applicability limitations"
+          ],
+          "acceptance_criteria": [
+            "5 km at 146.52 MHz yields approximately 89.74 dB within 0.05 dB; doubling distance or frequency adds approximately 6.02 dB"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S06",
+          "title": "Implement log-distance baseline",
+          "depends_on": [
+            "SE-MVP-S03",
+            "SE-MVP-S04"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Implement reference loss, reference distance and positive exponent",
+            "Support optional seeded shadowing; default to deterministic mean prediction",
+            "Reject distances below reference distance"
+          ],
+          "acceptance_criteria": [
+            "At reference distance loss equals reference loss; decade distance change adds 10n dB; seeded results repeat"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S07",
+          "title": "Implement link budget",
+          "depends_on": [
+            "SE-MVP-S05",
+            "SE-MVP-S06"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Calculate received power from TX power, antenna gains, path loss and additional losses",
+            "Provide watts-to-dBm conversion utility with positive input validation"
+          ],
+          "acceptance_criteria": [
+            "5 W, zero gains/losses and 89.74 dB path loss gives approximately -52.75 dBm; gain/loss signs tested"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S08",
+          "title": "Compose prediction service",
+          "depends_on": [
+            "SE-MVP-S07"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Resolve model and calculate distance, loss and received power",
+            "Return assumptions, model version and warnings; omit unsupported outputs"
+          ],
+          "acceptance_criteria": [
+            "Both models work through one service; no claims of terrain clearance, HF skywave reachability or calibrated accuracy"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-MVP-E03",
+      "title": "API integration",
+      "source_roadmap_stories": "SE-005",
+      "depends_on": [
+        "SE-MVP-E02"
+      ],
+      "stories": [
+        {
+          "id": "SE-MVP-S09",
+          "title": "Expose model discovery endpoint",
+          "depends_on": [
+            "SE-MVP-S03"
+          ],
+          "suggested_agent": "backend-api",
+          "tasks": [
+            "Add GET model discovery route following existing API conventions",
+            "Return supported parameters, versions and limitations"
+          ],
+          "acceptance_criteria": [
+            "Contract tests verify registry response and OpenAPI schema"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S10",
+          "title": "Expose prediction endpoint",
+          "depends_on": [
+            "SE-MVP-S08",
+            "SE-MVP-S09"
+          ],
+          "suggested_agent": "backend-api",
+          "tasks": [
+            "Add POST prediction route",
+            "Map validation and applicability errors to existing API error conventions"
+          ],
+          "acceptance_criteria": [
+            "Valid requests return versioned results; invalid and unknown-model requests fail predictably; no database required"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-MVP-E04",
+      "title": "Evaluation and reliability",
+      "source_roadmap_stories": "SE-006",
+      "depends_on": [
+        "SE-MVP-E02"
+      ],
+      "stories": [
+        {
+          "id": "SE-MVP-S11",
+          "title": "Build analytical fixture suite",
+          "depends_on": [
+            "SE-MVP-S05",
+            "SE-MVP-S06",
+            "SE-MVP-S07"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Create independent expected-value fixtures and boundary cases",
+            "Document fixture provenance and tolerances"
+          ],
+          "acceptance_criteria": [
+            "Fixtures cover units, distance, frequency, exponent, gains and losses; expected values not generated by code under test"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S12",
+          "title": "Build evaluation harness",
+          "depends_on": [
+            "SE-MVP-S08",
+            "SE-MVP-S11"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Implement MAE, RMSE and signed bias in dB",
+            "Support fixture dataset and optional geographic group identifiers for future spatial holdouts",
+            "Define empty/missing-data behavior"
+          ],
+          "acceptance_criteria": [
+            "Metrics verified against hand-calculated residuals; synthetic results clearly labeled; no empirical accuracy claims"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S13",
+          "title": "Add regression and integration coverage",
+          "depends_on": [
+            "SE-MVP-S10",
+            "SE-MVP-S12"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Test service, API contracts, invalid input and repeatability",
+            "Run existing CI checks and verify no regressions"
+          ],
+          "acceptance_criteria": [
+            "All new and existing required checks pass; failures documented and resolved or explicitly waived"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-MVP-E05",
+      "title": "Radio Atlas interface",
+      "source_roadmap_stories": "SE-007 (expanded demo)",
+      "depends_on": [
+        "SE-MVP-E03"
+      ],
+      "stories": [
+        {
+          "id": "SE-MVP-S14",
+          "title": "Build prediction form",
+          "depends_on": [
+            "SE-MVP-S09",
+            "SE-MVP-S10"
+          ],
+          "suggested_agent": "frontend",
+          "tasks": [
+            "Add feature route and inputs for coordinates, frequency, power, gains and losses",
+            "Expose model selection and model-specific parameters",
+            "Handle loading, validation and API errors"
+          ],
+          "acceptance_criteria": [
+            "Both models selectable; accessible labels; no invalid result presented as successful"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S15",
+          "title": "Build results and path visualization",
+          "depends_on": [
+            "SE-MVP-S14"
+          ],
+          "suggested_agent": "frontend",
+          "tasks": [
+            "Display distance, path loss, received power, model version and assumptions",
+            "Show TX/RX markers and illustrative connecting line using existing map if available"
+          ],
+          "acceptance_criteria": [
+            "Path explicitly labeled geometric, not traced; no terrain or coverage claims; result units visible"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S16",
+          "title": "Add frontend and end-to-end tests",
+          "depends_on": [
+            "SE-MVP-S15",
+            "SE-MVP-S13"
+          ],
+          "suggested_agent": "frontend",
+          "tasks": [
+            "Test form validation, error handling and result rendering",
+            "Exercise one complete prediction workflow"
+          ],
+          "acceptance_criteria": [
+            "End-to-end fixture matches API expected result; frontend checks pass"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-MVP-E06",
+      "title": "Documentation and release",
+      "source_roadmap_stories": "SE-007",
+      "depends_on": [
+        "SE-MVP-E04",
+        "SE-MVP-E05"
+      ],
+      "stories": [
+        {
+          "id": "SE-MVP-S17",
+          "title": "Document usage and scientific limitations",
+          "depends_on": [
+            "SE-MVP-S12",
+            "SE-MVP-S15"
+          ],
+          "suggested_agent": "release-documentation",
+          "tasks": [
+            "Write example requests, model equations, assumptions and architecture notes",
+            "Document deferred roadmap work and evaluation limitations"
+          ],
+          "acceptance_criteria": [
+            "Reproducible demo documented; synthetic validation distinguished from field validation"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-MVP-S18",
+          "title": "Release readiness and handoff",
+          "depends_on": [
+            "SE-MVP-S16",
+            "SE-MVP-S17"
+          ],
+          "suggested_agent": "release-documentation",
+          "tasks": [
+            "Run CI and smoke tests in existing deployment workflow",
+            "Document rollback and feature-disable approach",
+            "Record release evidence and remaining roadmap items"
+          ],
+          "acceptance_criteria": [
+            "Release checklist reviewed; smoke test passes; deployment requires owner approval; no unrelated infrastructure changes"
+          ],
+          "labels": [
+            "solaraecho",
+            "mvp",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    }
+  ]
+}

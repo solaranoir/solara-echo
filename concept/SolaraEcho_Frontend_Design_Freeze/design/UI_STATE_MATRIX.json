@@ -1,0 +1,46 @@
+[
+  {
+    "state": "initial",
+    "behavior": "editable demo; no authoritative result"
+  },
+  {
+    "state": "placing",
+    "behavior": "explicit TX/RX role and cancel"
+  },
+  {
+    "state": "invalid",
+    "behavior": "field errors; no request"
+  },
+  {
+    "state": "ready",
+    "behavior": "calculate enabled"
+  },
+  {
+    "state": "loading",
+    "behavior": "announce pending; preserve scenario"
+  },
+  {
+    "state": "success",
+    "behavior": "matching result and export enabled"
+  },
+  {
+    "state": "stale",
+    "behavior": "old result labeled; export disabled"
+  },
+  {
+    "state": "unsupported",
+    "behavior": "structured warning; no fabricated values"
+  },
+  {
+    "state": "error",
+    "behavior": "preserve scenario; retry"
+  },
+  {
+    "state": "offline",
+    "behavior": "no authoritative local fallback"
+  },
+  {
+    "state": "reset",
+    "behavior": "clear relevant state only"
+  }
+]

@@ -1,0 +1,64 @@
+# Approved design freeze v1.0
+
+All 60 decisions approved in five rounds. Implementation evidence is pending.
+
+- **DF-001 Visual identity**: Terrestrial Observatory + RF instruments
+- **DF-002 Color system**: Retain v4 semantic palette
+- **DF-003 Instrument styling**: Hybrid
+- **DF-004 Typography**: Sans-serif + monospace
+- **DF-005 Brand relationship**: Distinct Radio Atlas sub-brand
+- **DF-006 Theme support**: Dark-first, light-ready
+- **DF-007 Motion**: Restrained functional motion
+- **DF-008 Primary workspace layout**: Geographic workspace
+- **DF-009 Navigation architecture**: Activity-based navigation
+- **DF-010 Instrument organization**: Four instrument clusters with progressive disclosure
+- **DF-011 Results workspace**: Three-state analytical deck
+- **DF-012 Observatory focus mode**: Integrated focus mode
+- **DF-013 Responsive design**: Adaptive map-first layout
+- **DF-014 First-run experience**: Editable demonstration scenario
+- **DF-015 Workspace persistence**: Local continuity with reset controls
+- **DF-016 Panel customization**: Constrained workspace customization
+- **DF-017 Frequency tuning**: Hybrid rotary tuner with precision entry
+- **DF-018 Transmitter power**: Logarithmic instrument with W/dBm readouts
+- **DF-019 Antenna gain**: Paired rotary instruments with accessible alternatives
+- **DF-020 Station placement**: Explicit placement modes and draggable markers
+- **DF-021 Model selection**: Illustrated model cards with progressive disclosure
+- **DF-022 Precision settings**: Synchronized collapsible precision settings
+- **DF-023 Calculation behavior**: Manual default with debounced live mode
+- **DF-024 Instrument feedback**: Contextual feedback with explicit result freshness
+- **DF-025 Distance exploration**: Independent what-if exploration
+- **DF-026 Scenario safety**: Bounded undo/redo and separate resets
+- **DF-027 Instrument accessibility**: Equivalent accessible interaction methods
+- **DF-028 Instrument architecture**: Reusable local primitives designed for future extraction
+- **DF-029 Geographic visualization**: Real geographic basemap with neutral scientific overlays
+- **DF-030 Primary scientific readouts**: Four primary measurements with model metadata
+- **DF-031 Signal journey**: Enhanced signal journey in core MVP
+- **DF-032 Path-loss visualization**: Interactive distance explorer with model comparison
+- **DF-033 Scientific transparency**: Mandatory model transparency panel
+- **DF-034 Uncertainty representation**: Explicit applicability and limitations without unsupported confidence
+- **DF-035 Experiment comparison**: Two-scenario comparison as MVP stretch feature
+- **DF-036 Antenna pattern laboratory**: Defer isolated educational laboratory to v0.2
+- **DF-037 Advanced visualizations**: Reserve extension points and defer implementation
+- **DF-038 Field Guide**: Integrated lightweight scientific Field Guide
+- **DF-039 Scientific exports**: Versioned JSON and human-readable summaries
+- **DF-040 Demonstration experiments**: Five bundled editable demonstration scenarios
+- **DF-041 Frontend architecture**: Feature-oriented modular architecture
+- **DF-042 Component design system**: Four-layer component system with isolated gallery
+- **DF-043 State management**: Explicit typed state ownership and scenario reducer
+- **DF-044 Calculation authority**: Backend-authoritative predictions with labeled local previews
+- **DF-045 API integration**: Contract-first OpenAPI with typed runtime validation
+- **DF-046 Scientific units and precision**: Canonical units and lossless precision editing
+- **DF-047 Visualization dependencies**: Reuse existing dependencies with thin adapters
+- **DF-048 Asynchronous request lifecycle**: Revision-protected requests with cancellation and recovery
+- **DF-049 Persistence and privacy**: Versioned local persistence with validation and privacy controls
+- **DF-050 Accessibility standards**: WCAG 2.2 AA target with automated and manual verification
+- **DF-051 Performance standards**: Explicit budgets with baseline and regression measurements
+- **DF-052 Testing architecture**: Risk-based layered testing with shared scientific fixtures
+- **DF-053 Visual regression**: Deterministic responsive screenshot baselines
+- **DF-054 Browser support**: Evergreen browsers with cross-browser and device verification
+- **DF-055 Observability**: Structured privacy-conscious diagnostics
+- **DF-056 Security and dependencies**: Secure defaults with dependency and asset governance
+- **DF-057 CI/CD quality gates**: Mandatory CI gates and preview verification
+- **DF-058 Agent coordination**: Dependency-aware ownership and controlled design changes
+- **DF-059 Release acceptance**: Evidence-based completion with approved exceptions
+- **DF-060 Implementation sequencing**: Seven implementation waves and revised MVP estimate

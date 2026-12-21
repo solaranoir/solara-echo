@@ -1,0 +1,215 @@
+{
+  "nodes": [
+    "SE-DF-S01",
+    "SE-DF-S02",
+    "SE-DF-S03",
+    "SE-DF-S04",
+    "SE-DF-S05",
+    "SE-DF-S06",
+    "SE-DF-S07",
+    "SE-DF-S08",
+    "SE-DF-S09",
+    "SE-DF-S10",
+    "SE-DF-S11",
+    "SE-DF-S12",
+    "SE-DF-S13",
+    "SE-DF-S14",
+    "SE-DF-S15",
+    "SE-DF-S16",
+    "SE-DF-S17",
+    "SE-DF-S18",
+    "SE-DF-S19",
+    "SE-DF-S20",
+    "SE-DF-S21"
+  ],
+  "edges": [
+    {
+      "from": "SE-DF-S01",
+      "to": "SE-DF-S02"
+    },
+    {
+      "from": "SE-DF-S02",
+      "to": "SE-DF-S03"
+    },
+    {
+      "from": "SE-DF-S01",
+      "to": "SE-DF-S04"
+    },
+    {
+      "from": "SE-DF-S02",
+      "to": "SE-DF-S05"
+    },
+    {
+      "from": "SE-DF-S04",
+      "to": "SE-DF-S06"
+    },
+    {
+      "from": "SE-DF-S05",
+      "to": "SE-DF-S06"
+    },
+    {
+      "from": "SE-DF-S04",
+      "to": "SE-DF-S07"
+    },
+    {
+      "from": "SE-DF-S05",
+      "to": "SE-DF-S07"
+    },
+    {
+      "from": "SE-DF-S04",
+      "to": "SE-DF-S08"
+    },
+    {
+      "from": "SE-DF-S05",
+      "to": "SE-DF-S08"
+    },
+    {
+      "from": "SE-DF-S02",
+      "to": "SE-DF-S09"
+    },
+    {
+      "from": "SE-DF-S08",
+      "to": "SE-DF-S09"
+    },
+    {
+      "from": "SE-DF-S03",
+      "to": "SE-DF-S10"
+    },
+    {
+      "from": "SE-DF-S05",
+      "to": "SE-DF-S10"
+    },
+    {
+      "from": "SE-DF-S08",
+      "to": "SE-DF-S11"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S11"
+    },
+    {
+      "from": "SE-DF-S02",
+      "to": "SE-DF-S12"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S12"
+    },
+    {
+      "from": "SE-DF-S11",
+      "to": "SE-DF-S12"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S13"
+    },
+    {
+      "from": "SE-DF-S11",
+      "to": "SE-DF-S13"
+    },
+    {
+      "from": "SE-DF-S05",
+      "to": "SE-DF-S14"
+    },
+    {
+      "from": "SE-DF-S08",
+      "to": "SE-DF-S14"
+    },
+    {
+      "from": "SE-DF-S02",
+      "to": "SE-DF-S15"
+    },
+    {
+      "from": "SE-DF-S08",
+      "to": "SE-DF-S15"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S16"
+    },
+    {
+      "from": "SE-DF-S11",
+      "to": "SE-DF-S16"
+    },
+    {
+      "from": "SE-DF-S09",
+      "to": "SE-DF-S17"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S17"
+    },
+    {
+      "from": "SE-DF-S14",
+      "to": "SE-DF-S17"
+    },
+    {
+      "from": "SE-DF-S06",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S07",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S09",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S11",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S12",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S14",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S15",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S16",
+      "to": "SE-DF-S18"
+    },
+    {
+      "from": "SE-DF-S03",
+      "to": "SE-DF-S19"
+    },
+    {
+      "from": "SE-DF-S10",
+      "to": "SE-DF-S19"
+    },
+    {
+      "from": "SE-DF-S12",
+      "to": "SE-DF-S19"
+    },
+    {
+      "from": "SE-DF-S16",
+      "to": "SE-DF-S19"
+    },
+    {
+      "from": "SE-DF-S17",
+      "to": "SE-DF-S19"
+    },
+    {
+      "from": "SE-DF-S18",
+      "to": "SE-DF-S20"
+    },
+    {
+      "from": "SE-DF-S19",
+      "to": "SE-DF-S20"
+    },
+    {
+      "from": "SE-DF-S16",
+      "to": "SE-DF-S21"
+    },
+    {
+      "from": "SE-DF-S20",
+      "to": "SE-DF-S21"
+    }
+  ]
+}

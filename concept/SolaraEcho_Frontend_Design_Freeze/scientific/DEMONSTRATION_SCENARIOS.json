@@ -1,0 +1,127 @@
+[
+  {
+    "id": "EXP-001",
+    "title": "The space between stations",
+    "scenario": {
+      "frequency_hz": 146520000,
+      "transmit_power_w": 5,
+      "tx_coordinates": {
+        "latitude": 36.1,
+        "longitude": -115.2
+      },
+      "rx_coordinates": {
+        "latitude": 36.145,
+        "longitude": -115.2
+      },
+      "tx_antenna_gain_dbi": 0,
+      "rx_antenna_gain_dbi": 0,
+      "tx_feedline_loss_db": 0,
+      "rx_feedline_loss_db": 0,
+      "model_id": "fspl",
+      "model_parameters": {}
+    },
+    "suggested_change": "Move RX farther away",
+    "expected": "Loss increases",
+    "limitations": "Synthetic coordinates; approximately 5 km, not measured; no terrain or reliability prediction."
+  },
+  {
+    "id": "EXP-002",
+    "title": "Frequency frontier",
+    "scenario": {
+      "frequency_hz": 146520000,
+      "transmit_power_w": 5,
+      "tx_coordinates": {
+        "latitude": 36.1,
+        "longitude": -115.2
+      },
+      "rx_coordinates": {
+        "latitude": 36.145,
+        "longitude": -115.2
+      },
+      "tx_antenna_gain_dbi": 0,
+      "rx_antenna_gain_dbi": 0,
+      "tx_feedline_loss_db": 0,
+      "rx_feedline_loss_db": 0,
+      "model_id": "fspl",
+      "model_parameters": {}
+    },
+    "suggested_change": "Change frequency to 446 MHz",
+    "expected": "FSPL increases",
+    "limitations": "Synthetic coordinates; approximately 5 km, not measured; no terrain or reliability prediction."
+  },
+  {
+    "id": "EXP-003",
+    "title": "The power paradox",
+    "scenario": {
+      "frequency_hz": 146520000,
+      "transmit_power_w": 5,
+      "tx_coordinates": {
+        "latitude": 36.1,
+        "longitude": -115.2
+      },
+      "rx_coordinates": {
+        "latitude": 36.145,
+        "longitude": -115.2
+      },
+      "tx_antenna_gain_dbi": 0,
+      "rx_antenna_gain_dbi": 0,
+      "tx_feedline_loss_db": 0,
+      "rx_feedline_loss_db": 0,
+      "model_id": "fspl",
+      "model_parameters": {}
+    },
+    "suggested_change": "Change power to 50 W",
+    "expected": "Received power increases 10 dB",
+    "limitations": "Synthetic coordinates; approximately 5 km, not measured; no terrain or reliability prediction."
+  },
+  {
+    "id": "EXP-004",
+    "title": "Gain without watts",
+    "scenario": {
+      "frequency_hz": 146520000,
+      "transmit_power_w": 5,
+      "tx_coordinates": {
+        "latitude": 36.1,
+        "longitude": -115.2
+      },
+      "rx_coordinates": {
+        "latitude": 36.145,
+        "longitude": -115.2
+      },
+      "tx_antenna_gain_dbi": 0,
+      "rx_antenna_gain_dbi": 0,
+      "tx_feedline_loss_db": 0,
+      "rx_feedline_loss_db": 0,
+      "model_id": "fspl",
+      "model_parameters": {}
+    },
+    "suggested_change": "Add 3 dBi TX gain",
+    "expected": "Received power increases 3 dB",
+    "limitations": "Synthetic coordinates; approximately 5 km, not measured; no terrain or reliability prediction."
+  },
+  {
+    "id": "EXP-005",
+    "title": "Beyond free space",
+    "scenario": {
+      "frequency_hz": 146520000,
+      "transmit_power_w": 5,
+      "tx_coordinates": {
+        "latitude": 36.1,
+        "longitude": -115.2
+      },
+      "rx_coordinates": {
+        "latitude": 36.145,
+        "longitude": -115.2
+      },
+      "tx_antenna_gain_dbi": 0,
+      "rx_antenna_gain_dbi": 0,
+      "tx_feedline_loss_db": 0,
+      "rx_feedline_loss_db": 0,
+      "model_id": "fspl",
+      "model_parameters": {}
+    },
+    "suggested_change": "Select log-distance; d0=100 m, L0=FSPL at d0, n=3",
+    "expected": "Loss increases relative to FSPL above d0",
+    "limitations": "Synthetic coordinates; approximately 5 km, not measured; no terrain or reliability prediction."
+  }
+]

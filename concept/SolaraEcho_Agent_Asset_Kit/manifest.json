@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8c79f7879a9af0df0896c17233e90bfdac4a8cc5cfbc92d27a755fc3f04f98df"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8b04f8d5ab5a0713f80e8bb1da8d05ef1d4c906a82e6fe656c704f0cefcedd5c"
+    },
+    {
+      "path": "assets/frequency-dial.svg",
+      "sha256": "26554ef3fa40ae0c227e3766137d4b635fd59113a41698420b6152218f1667fe"
+    },
+    {
+      "path": "assets/gallery.html",
+      "sha256": "12e14329a166cecbd34a74c976ef1763dbff285a97afa8bab9302fbec9faaf7e"
+    },
+    {
+      "path": "assets/model-fspl.svg",
+      "sha256": "050caa37233b6bd3cec2c1f8477488b2c0afd11147324fc7088c63a2ded4bf33"
+    },
+    {
+      "path": "assets/model-log-distance.svg",
+      "sha256": "42a3f1852c3efddf793376e24016c71e6d3580e699ac3ce1fa45d7df0e1067a7"
+    },
+    {
+      "path": "assets/pattern-beam.svg",
+      "sha256": "be20e54a643e9edfe852dfd2c3f37b66f771042f646bd6ba8e43a198617ac7f1"
+    },
+    {
+      "path": "assets/pattern-figure-eight.svg",
+      "sha256": "537b6357ab2e899d989cecd435c11248e01471084e6a39795538a0b77e2d45f4"
+    },
+    {
+      "path": "assets/pattern-omni.svg",
+      "sha256": "97c366ea075497eab0c2894133a26d6c717f1dc1bbb2958c592e378fdfbcb08d"
+    },
+    {
+      "path": "assets/rx-gain-dial.svg",
+      "sha256": "72b5ad8ba16c0a0a313b1708fa636c0493e10c881263f99970cef9b3294e0493"
+    },
+    {
+      "path": "assets/rx-marker.svg",
+      "sha256": "eef2c355b870812eff4b0387919dd8e9424abfd305fa456d2ea82ebfe33774bc"
+    },
+    {
+      "path": "assets/signal-journey.svg",
+      "sha256": "c58ac06c8f8671b2903b73540fd165b2e56d7a9a5a81a0aa05eb1111236190f1"
+    },
+    {
+      "path": "assets/tx-gain-dial.svg",
+      "sha256": "26554ef3fa40ae0c227e3766137d4b635fd59113a41698420b6152218f1667fe"
+    },
+    {
+      "path": "assets/tx-marker.svg",
+      "sha256": "336b9dba56abb293c265cb2ecd47c8defe4afd029b89e9f9c3648302bd5176a1"
+    },
+    {
+      "path": "fixtures/analytical-cases.json",
+      "sha256": "33db441d9c69160411a6158e4ec9c7a87fdbe0f9c135c1a3ba0ee2678e6baa37"
+    },
+    {
+      "path": "fixtures/ui-states.json",
+      "sha256": "124a3b99083e72127afc5b99a00d785b97d490b19205e0a4a9d9821994fa1bb0"
+    },
+    {
+      "path": "planning/Project_README.md",
+      "sha256": "500fe261cd133cf1a419dab9bbabd195d7bd52be611a60ebe2b413c5a3245d12"
+    },
+    {
+      "path": "planning/SolaraEcho_Development_Roadmap.pdf",
+      "sha256": "3a4c706938aebdfc54f69d270bcae91a73cb0b3f31acf7c21e1a1c86de1cde00"
+    },
+    {
+      "path": "planning/SolaraEcho_MVP_Agent_Reference.md",
+      "sha256": "37776da814ed619c90bf066b0d025f41b171848012c8dd2c1daadccc3d14c703"
+    },
+    {
+      "path": "planning/SolaraEcho_MVP_Backlog.json",
+      "sha256": "0ef4bc24f17c0e8e284d027ea99fa45b1f59994556d16c7b0837e870b7052570"
+    },
+    {
+      "path": "planning/SolaraEcho_MVP_Brief.md",
+      "sha256": "b08abc5cdb36a7810323803a21e6f968be83f3484cb8f3bd0b5df761f9e1c4d0"
+    },
+    {
+      "path": "prototypes/v1.html",
+      "sha256": "ff8ddec2c7e32ec86553807f5a8634e7e4eeefe32696b569bc5b44b7f65e9e95"
+    },
+    {
+      "path": "prototypes/v2.html",
+      "sha256": "678d9b2e1a671806e3169402ebbc3634abdf1a87418b524d8b25d6670f0d483c"
+    },
+    {
+      "path": "prototypes/v3.html",
+      "sha256": "9df5597d79989a3e1960434687c4c5f226eb3991914fe52057d6ed57338c32ae"
+    },
+    {
+      "path": "prototypes/v4.html",
+      "sha256": "e8660be77694708ccdb9e6e73ce59ae5f85e3e3b03b76c114b47153bbcf3e48d"
+    },
+    {
+      "path": "qa/ACCEPTANCE.md",
+      "sha256": "1b8477a8113b155dbc1d9779fb33666fdb614d1685998f3e142057cfab1a7f09"
+    },
+    {
+      "path": "specs/COMPONENTS.md",
+      "sha256": "45dfbfabee0ad83c61a55cf22344cc2df616333629ee50d95df0ab918e8979eb"
+    },
+    {
+      "path": "specs/INTERACTIONS.md",
+      "sha256": "d2eb385452a995e3444dfc560a60680cb0221bc4260a1a8b304b87aff8b93fe1"
+    },
+    {
+      "path": "specs/SCOPE_AND_INTEGRATION.md",
+      "sha256": "8f709eb471c3491fcaa66e261955edd06f325b4f794eb0c2acb97ccb7a253873"
+    },
+    {
+      "path": "tokens/design-tokens.json",
+      "sha256": "8037838c097c6cc026b4fa96ba10597f560ee32c7c994125a0729babb2b835bf"
+    },
+    {
+      "path": "tokens/solaraecho.css",
+      "sha256": "fcd7447f86218f6bc61865b9c28e00c32c16d456a120bd2312d6ccb5479d49d0"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Test strategy
+
+Risk-based Vitest/domain, React Testing Library, contract fixtures/MSW, Playwright Chromium Firefox WebKit, axe/manual accessibility, deterministic screenshots, pytest scientific backend, Lighthouse/profile. Reuse equivalents after audit. Proposed 80% branch coverage domain/state; critical behaviors explicitly tested. Shared fixtures: double distance/frequency +6.0206 dB, tenfold power +10 dB, +3 dBi gain +3 dB, +2 dB loss −2 dB, n=2 matches FSPL with matching reference, zero distance invalid. Test race, cancellation, malformed response, offline, invalid storage, export precision. No empirical validation claim.

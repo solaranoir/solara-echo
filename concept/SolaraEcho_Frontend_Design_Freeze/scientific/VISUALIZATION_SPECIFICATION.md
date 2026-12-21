@@ -1,0 +1,3 @@
+# Scientific visualization
+
+Real attributed geographic map; TX teal, RX amber; geodesic connector not LOS, actual ray or coverage. Four headline metrics: path loss, received power, geodesic distance, initial true TX bearing. Six cumulative dBm stages: TX output, after TX feedline, EIRP, after path loss, after RX gain, RX input. Signed dB contributions and accessible table. Independent distance explorer logarithmic axis, optional model overlay; no extrapolation beyond approved domains. Local preview labeled and verified against backend. No invented confidence, S-meter or reliability score. P1 A/B immutable snapshots, B minus A; pattern lab v0.2 isolated.

@@ -1,0 +1,321 @@
+[
+  {
+    "id": "AC-001",
+    "story_id": "SE-DF-S01",
+    "decision_ids": [
+      "DF-041",
+      "DF-045",
+      "DF-047",
+      "DF-058"
+    ],
+    "criteria": [
+      "Inventory routes, state, API, maps, licensing, CI and existing tickets; record conflicts, ADRs and owner approval before implementation."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-002",
+    "story_id": "SE-DF-S02",
+    "decision_ids": [
+      "DF-033",
+      "DF-034",
+      "DF-044",
+      "DF-045",
+      "DF-046"
+    ],
+    "criteria": [
+      "Agree OpenAPI request/response, model registry, versions, units, applicability, errors, WGS84 distance and bearing; contract fixtures pass."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-003",
+    "story_id": "SE-DF-S03",
+    "decision_ids": [
+      "DF-030",
+      "DF-031",
+      "DF-044",
+      "DF-046",
+      "DF-052"
+    ],
+    "criteria": [
+      "FSPL, log-distance and link budget match independent fixtures; reject invalid domains; expose signed contributions and authoritative metadata."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-004",
+    "story_id": "SE-DF-S04",
+    "decision_ids": [
+      "DF-001",
+      "DF-002",
+      "DF-003",
+      "DF-004",
+      "DF-005",
+      "DF-006",
+      "DF-007",
+      "DF-028",
+      "DF-042"
+    ],
+    "criteria": [
+      "Tokenized dark-first theme, light-ready semantics, reusable primitives and isolated gallery; verify contrast and reduced motion."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-005",
+    "story_id": "SE-DF-S05",
+    "decision_ids": [
+      "DF-022",
+      "DF-026",
+      "DF-043",
+      "DF-046"
+    ],
+    "criteria": [
+      "Single canonical scenario; draft edits separate; bounded undo/redo; separate resets; no rounding on display changes."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-006",
+    "story_id": "SE-DF-S06",
+    "decision_ids": [
+      "DF-017",
+      "DF-018",
+      "DF-022",
+      "DF-027"
+    ],
+    "criteria": [
+      "Rotary frequency and log power controls synchronize with exact entry and presets; keyboard/touch alternatives and W/dBm display pass."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-007",
+    "story_id": "SE-DF-S07",
+    "decision_ids": [
+      "DF-019",
+      "DF-021",
+      "DF-022",
+      "DF-027"
+    ],
+    "criteria": [
+      "Gain controls and illustrated model cards use registry constraints; precision input synchronized; unsupported model parameters not submitted."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-008",
+    "story_id": "SE-DF-S08",
+    "decision_ids": [
+      "DF-008",
+      "DF-009",
+      "DF-010",
+      "DF-011",
+      "DF-012",
+      "DF-013",
+      "DF-016"
+    ],
+    "criteria": [
+      "Map-first adaptive workspace, four clusters, three deck states, focus mode and constrained customization; focus restored on exit."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-009",
+    "story_id": "SE-DF-S09",
+    "decision_ids": [
+      "DF-020",
+      "DF-029",
+      "DF-047"
+    ],
+    "criteria": [
+      "Real attributed basemap, explicit TX/RX placement, drag and exact coordinate alternatives; neutral geodesic connector; no LOS claims."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-010",
+    "story_id": "SE-DF-S10",
+    "decision_ids": [
+      "DF-023",
+      "DF-024",
+      "DF-044",
+      "DF-045",
+      "DF-048"
+    ],
+    "criteria": [
+      "Manual default, debounced live mode, cancel superseded requests, reject stale revision/request responses, preserve scenario on timeout and retry."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-011",
+    "story_id": "SE-DF-S11",
+    "decision_ids": [
+      "DF-030",
+      "DF-031",
+      "DF-033",
+      "DF-034"
+    ],
+    "criteria": [
+      "Four headline measurements and six cumulative stages with signed dB contributions; accessible table; model metadata and limitations visible."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-012",
+    "story_id": "SE-DF-S12",
+    "decision_ids": [
+      "DF-025",
+      "DF-032",
+      "DF-044",
+      "DF-052"
+    ],
+    "criteria": [
+      "Log-distance axis, optional comparison overlay, valid domain only; local previews labeled and verified; never mutate primary scenario."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-013",
+    "story_id": "SE-DF-S13",
+    "decision_ids": [
+      "DF-033",
+      "DF-034",
+      "DF-036",
+      "DF-037"
+    ],
+    "criteria": [
+      "Show model version, assumptions, applicability, calibration and references; no fabricated confidence or advanced overlays; pattern lab absent from P0."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-014",
+    "story_id": "SE-DF-S14",
+    "decision_ids": [
+      "DF-015",
+      "DF-026",
+      "DF-049",
+      "DF-056"
+    ],
+    "criteria": [
+      "Versioned validated storage, migrations, retention toggle and clearing; corrupt data recovery; predictions and history session-only."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-015",
+    "story_id": "SE-DF-S15",
+    "decision_ids": [
+      "DF-014",
+      "DF-038",
+      "DF-040"
+    ],
+    "criteria": [
+      "Five editable synthetic scenarios with objectives and expected behavior; contextual guide links; no empirical claims."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-016",
+    "story_id": "SE-DF-S16",
+    "decision_ids": [
+      "DF-039",
+      "DF-046",
+      "DF-049"
+    ],
+    "criteria": [
+      "Versioned JSON and copy summary bind exact scenario to matching backend result; stale export blocked; coordinate privacy notice."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-017",
+    "story_id": "SE-DF-S17",
+    "decision_ids": [
+      "DF-055",
+      "DF-056"
+    ],
+    "criteria": [
+      "Structured events without coordinates or payloads; validate untrusted data; review dependency licenses and secrets; document map quota and rate limits."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-018",
+    "story_id": "SE-DF-S18",
+    "decision_ids": [
+      "DF-013",
+      "DF-027",
+      "DF-050",
+      "DF-053",
+      "DF-054"
+    ],
+    "criteria": [
+      "Keyboard and touch workflows, screen reader manual checks, axe, 320px layout, deterministic screenshots and real-device smoke evidence."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-019",
+    "story_id": "SE-DF-S19",
+    "decision_ids": [
+      "DF-044",
+      "DF-048",
+      "DF-052",
+      "DF-056"
+    ],
+    "criteria": [
+      "Shared fixtures, malformed response, stale race, timeout, storage corruption, export precision and backend contract tests pass."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-020",
+    "story_id": "SE-DF-S20",
+    "decision_ids": [
+      "DF-051",
+      "DF-057",
+      "DF-059",
+      "DF-060"
+    ],
+    "criteria": [
+      "CI, preview smoke, performance measurements, bundle budget, rollback rehearsal and owner approval recorded; no unresolved high severity defects."
+    ],
+    "status": "not_run",
+    "evidence": []
+  },
+  {
+    "id": "AC-021",
+    "story_id": "SE-DF-S21",
+    "decision_ids": [
+      "DF-035"
+    ],
+    "criteria": [
+      "Owner authorizes P1; two fresh immutable snapshots, B minus A in dB, differences and versioned JSON; independent acceptance."
+    ],
+    "status": "not_run",
+    "evidence": []
+  }
+]
