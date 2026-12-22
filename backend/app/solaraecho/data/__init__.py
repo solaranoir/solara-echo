@@ -14,6 +14,12 @@ from app.solaraecho.data.ingestion import (
     ingest_json_observations,
     ingest_parquet_observations,
 )
+from app.solaraecho.data.quality import (
+    FilteredOutRecord,
+    QualityFilterConfig,
+    QualityFilterResult,
+    apply_quality_filters,
+)
 from app.solaraecho.data.schemas import (
     DATASET_ID_PATTERN,
     SHA256_HEX_PATTERN,
@@ -29,6 +35,13 @@ from app.solaraecho.data.schemas import (
     ReceiverDeviceMetadata,
     UncalibratedDetectionEvent,
 )
+from app.solaraecho.data.versioning import (
+    build_dataset_snapshot,
+    canonical_observations_jsonl,
+    compute_observations_sha256,
+    load_dataset_snapshot,
+    verify_dataset_snapshot,
+)
 
 __all__ = [
     "AntennaMetadata",
@@ -39,6 +52,7 @@ __all__ = [
     "DatasetManifest",
     "EnvironmentTag",
     "FieldUnitSpec",
+    "FilteredOutRecord",
     "IngestionAuditRecord",
     "IngestionDefaults",
     "IngestionResult",
@@ -47,13 +61,21 @@ __all__ = [
     "ObservationKind",
     "ObservationProvenance",
     "Polarization",
+    "QualityFilterConfig",
+    "QualityFilterResult",
     "QuarantinedRecord",
     "ReceiverDeviceMetadata",
     "SHA256_HEX_PATTERN",
     "SolaraSignalSummaryIntake",
     "UncalibratedDetectionEvent",
+    "apply_quality_filters",
+    "build_dataset_snapshot",
+    "canonical_observations_jsonl",
+    "compute_observations_sha256",
     "ingest_csv_observations",
     "ingest_field_observations",
     "ingest_json_observations",
     "ingest_parquet_observations",
+    "load_dataset_snapshot",
+    "verify_dataset_snapshot",
 ]
