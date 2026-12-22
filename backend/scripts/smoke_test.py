@@ -80,15 +80,20 @@ async def _asgi_request(
 def run_smoke_checks() -> dict[str, Any]:
     """Run all v0.1 release smoke checks and return a structured evidence summary."""
 
-    # 1. Model discovery.
+    # 1. Model & terrain-provider discovery.
     models_status, models_body = asyncio.run(_asgi_request("GET", "/api/v1/solaraecho/models"))
     if models_status != 200:
         raise RuntimeError(f"GET /models returned HTTP {models_status}")
     model_ids = [item["model_id"] for item in models_body["models"]]
     if model_ids != ["fspl", "log_distance"]:
         raise RuntimeError(f"Unexpected model discovery list: {model_ids}")
+    terrain_provider_ids = [
+        item["provider_id"] for item in models_body.get("terrain_providers", [])
+    ]
+    if "fixture_flat_earth" not in terrain_provider_ids:
+        raise RuntimeError(f"Missing default fixture terrain provider: {terrain_provider_ids}")
 
-    # 2. FSPL prediction (~5 km @ 146.52 MHz, 5 W).
+    # 2. FSPL prediction (~5 km @ 146.52 MHz, 5 W) — v0.1 stateless payload without terrain.
     fspl_status, fspl_body = asyncio.run(
         _asgi_request(
             "POST",
@@ -116,6 +121,40 @@ def run_smoke_checks() -> dict[str, Any]:
     fspl_resp = PredictionResponse.model_validate(fspl_body)
     if abs(fspl_resp.path_loss_db - 89.7334) > 0.01:
         raise RuntimeError(f"Unexpected FSPL path loss: {fspl_resp.path_loss_db}")
+
+    # 2b. FSPL prediction with antenna heights and deterministic terrain fixture.
+    terrain_status, terrain_body = asyncio.run(
+        _asgi_request(
+            "POST",
+            "/api/v1/solaraecho/predict",
+            json_body={
+                "schema_version": "0.1",
+                "model_id": "fspl",
+                "transmitter": {
+                    "coordinates": {"latitude": 36.1, "longitude": -115.2},
+                    "power_dbm": watts_to_dbm(5.0),
+                    "antenna_gain_dbi": 0.0,
+                    "antenna_height_m": 60.0,
+                },
+                "receiver": {
+                    "coordinates": {"latitude": 36.145, "longitude": -115.2},
+                    "antenna_gain_dbi": 0.0,
+                    "antenna_height_m": 60.0,
+                },
+                "frequency_mhz": 146.52,
+                "terrain": {"provider_id": "fixture_flat_earth", "sample_count": 17},
+            },
+        )
+    )
+    if terrain_status != 200:
+        raise RuntimeError(f"POST /predict (terrain) returned HTTP {terrain_status}")
+    terrain_resp = PredictionResponse.model_validate(terrain_body)
+    if (
+        terrain_resp.fresnel_clearance is None
+        or terrain_resp.terrain_clearance_m is None
+        or terrain_resp.fresnel_clearance.clearance_status != "clear"
+    ):
+        raise RuntimeError("Terrain Fresnel clearance smoke check failed")
 
     # 3. Log-distance prediction with reproducible seeded shadowing.
     log_payload: dict[str, Any] = {
@@ -190,8 +229,10 @@ def run_smoke_checks() -> dict[str, Any]:
     return {
         "status": "passed",
         "models_discovered": model_ids,
+        "terrain_providers_discovered": terrain_provider_ids,
         "fspl_path_loss_db": round(fspl_resp.path_loss_db, 4),
         "fspl_received_power_dbm": round(fspl_resp.received_power_dbm, 4),
+        "terrain_clearance_m": round(terrain_resp.terrain_clearance_m, 4),
         "evaluation_samples": report.evaluated_samples,
         "evaluation_mae_db": report.overall_path_loss_metrics.mae_db,
         "evaluation_rmse_db": report.overall_path_loss_metrics.rmse_db,

@@ -77,6 +77,10 @@ class TestModelDiscoveryEndpoint:
         assert log_distance.supports_seeded_stochasticity is True
         assert log_distance.limitations
         assert all(metric.supported is False for metric in log_distance.unsupported_metrics)
+        assert [provider.provider_id for provider in payload.terrain_providers] == [
+            "fixture_flat_earth"
+        ]
+        assert payload.terrain_providers[0].provenance.source_kind == "deterministic_fixture"
 
     def test_default_only_query_filters_multi_version_registry(self) -> None:
         registry = ModelRegistry((FreeSpacePathLossModel(),))
@@ -131,4 +135,5 @@ class TestModelDiscoveryEndpoint:
         assert "ModelDiscoveryResponse" in components
         assert "ModelCapabilities" in components
         assert "ParameterSpec" in components
+        assert "TerrainProviderMetadata" in components
         assert "UnsupportedMetric" in components

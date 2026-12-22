@@ -265,3 +265,90 @@ class TestPredictEndpoint:
 
         assert "sqlalchemy" not in sys.modules
         assert "psycopg" not in sys.modules
+
+    def test_terrain_provider_and_inline_profile_surface_fresnel_and_warnings(self) -> None:
+        client = ASGITestClient(create_app())
+
+        # 1. Provider-backed terrain profile activates terrain_clearance_m
+        provider_payload = _fspl_payload(
+            terrain={"provider_id": "fixture_flat_earth", "sample_count": 17},
+        )
+        provider_payload["transmitter"]["antenna_height_m"] = 60.0
+        provider_payload["receiver"]["antenna_height_m"] = 60.0
+        ok_resp = client.post("/api/v1/solaraecho/predict", json_body=provider_payload)
+        assert ok_resp.status_code == 200
+        parsed = PredictionResponse.model_validate(ok_resp.json())
+        assert parsed.fresnel_clearance is not None
+        assert parsed.terrain_clearance_m == parsed.fresnel_clearance.min_clearance_m
+        assert parsed.fresnel_clearance.clearance_status == "clear"
+        assert "terrain_clearance_m" not in {m.name for m in parsed.unsupported_metrics}
+
+        # 2. Inline obstructed knife-edge profile triggers LOS obstruction warning
+        inline_payload = _fspl_payload(
+            terrain={
+                "profile": {
+                    "samples": [
+                        {"distance_m": 0.0, "elevation_m": 50.0},
+                        {"distance_m": 2500.0, "elevation_m": 120.0},
+                        {"distance_m": 5000.0, "elevation_m": 50.0},
+                    ],
+                    "provenance": {
+                        "source_id": "api_ridge_test",
+                        "source_kind": "inline_profile",
+                    },
+                }
+            }
+        )
+        inline_payload["transmitter"]["antenna_height_m"] = 10.0
+        inline_payload["receiver"]["antenna_height_m"] = 10.0
+        obstructed = client.post("/api/v1/solaraecho/predict", json_body=inline_payload)
+        assert obstructed.status_code == 200
+        obs_parsed = PredictionResponse.model_validate(obstructed.json())
+        assert obs_parsed.fresnel_clearance is not None
+        assert obs_parsed.fresnel_clearance.line_of_sight_obstructed is True
+        assert obs_parsed.terrain_clearance_m is not None
+        assert obs_parsed.terrain_clearance_m < 0.0
+        assert any("line-of-sight obstruction" in w.lower() for w in obs_parsed.warnings)
+
+    def test_unknown_terrain_provider_and_mismatched_profile_return_422(self) -> None:
+        client = ASGITestClient(create_app())
+
+        unknown = client.post(
+            "/api/v1/solaraecho/predict",
+            json_body=_fspl_payload(terrain={"provider_id": "missing_dem_provider"}),
+        )
+        assert unknown.status_code == 422
+        assert unknown.json()["error"]["code"] == "unknown_terrain_provider"
+
+        mismatched = client.post(
+            "/api/v1/solaraecho/predict",
+            json_body=_fspl_payload(
+                terrain={
+                    "profile": {
+                        "samples": [
+                            {"distance_m": 0.0, "elevation_m": 0.0},
+                            {"distance_m": 250.0, "elevation_m": 0.0},
+                        ],
+                        "provenance": {
+                            "source_id": "short_profile",
+                            "source_kind": "inline_profile",
+                        },
+                    }
+                }
+            ),
+        )
+        assert mismatched.status_code == 422
+        assert mismatched.json()["error"]["code"] == "invalid_terrain_profile"
+
+    def test_beyond_radio_horizon_request_returns_200_with_horizon_warning(self) -> None:
+        client = ASGITestClient(create_app())
+        payload = _fspl_payload()
+        payload["transmitter"]["antenna_height_m"] = 5.0
+        payload["receiver"]["coordinates"] = {"latitude": 45.8830, "longitude": -122.6765}
+        payload["receiver"]["antenna_height_m"] = 5.0
+
+        resp = client.post("/api/v1/solaraecho/predict", json_body=payload)
+        assert resp.status_code == 200
+        parsed = PredictionResponse.model_validate(resp.json())
+        assert parsed.terrain_clearance_m is None
+        assert any("radio horizon" in w.lower() for w in parsed.warnings)

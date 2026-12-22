@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import math
 
+from app.solaraecho.applicability import evaluate_terrestrial_applicability
 from app.solaraecho.errors import ModelValidationError
 from app.solaraecho.protocol import ApplicabilityRange, ModelCapabilities
 from app.solaraecho.schemas import PathLossResult, PropagationPathInput
@@ -32,11 +33,6 @@ SPEED_OF_LIGHT_M_S = 299_792_458.0
 FSPL_CONSTANT_KM_MHZ = 20.0 * math.log10(
     (4.0 * math.pi * 1_000.0 * 1_000_000.0) / SPEED_OF_LIGHT_M_S
 )
-
-# Advisory thresholds (non-fatal scientific interpretation warnings).
-_HF_UPPER_MHZ = 30.0
-_NEAR_FIELD_WAVELENGTH_MULTIPLE = 10.0
-_LONG_TERRESTRIAL_PATH_KM = 50.0
 
 
 def _require_positive_finite(value: object, *, name: str) -> float:
@@ -89,6 +85,8 @@ class FreeSpacePathLossModel:
                 notes=(
                     "Requires strictly positive separation distance and carrier frequency.",
                     "Valid only as an idealized far-field unobstructed lower-bound reference.",
+                    "Evaluates radio-horizon, frequency-band, far-field, and optional terrain "
+                    "Fresnel-clearance advisories without modifying free-space path loss.",
                 ),
             ),
             assumptions=(
@@ -123,24 +121,7 @@ class FreeSpacePathLossModel:
             distance_m=inputs.distance_m,
         )
 
-        warnings: list[str] = []
-        wavelength_m = SPEED_OF_LIGHT_M_S / inputs.frequency_hz
-        if inputs.distance_m < _NEAR_FIELD_WAVELENGTH_MULTIPLE * wavelength_m:
-            warnings.append(
-                "Path distance is shorter than 10 wavelengths; far-field FSPL assumptions "
-                "may not hold in the reactive or radiating near-field."
-            )
-        if inputs.frequency_mhz < _HF_UPPER_MHZ:
-            warnings.append(
-                "Carrier frequency is below 30 MHz (HF); FSPL models idealized line-of-sight "
-                "spreading only and does not predict ionospheric skywave propagation."
-            )
-        if inputs.distance_km > _LONG_TERRESTRIAL_PATH_KM:
-            warnings.append(
-                "Surface path exceeds 50 km; Earth curvature, radio horizon, and terrain "
-                "obstructions are not modeled by FSPL."
-            )
-        return tuple(warnings)
+        return evaluate_terrestrial_applicability(inputs, model_id=self.MODEL_ID)
 
     def predict_path_loss(self, inputs: PropagationPathInput) -> PathLossResult:
         """Compute deterministic free-space path loss in dB for canonical path inputs."""

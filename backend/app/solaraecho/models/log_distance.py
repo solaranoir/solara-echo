@@ -26,6 +26,7 @@ from collections.abc import Mapping
 
 from pydantic import Field, ValidationError, field_validator, model_validator
 
+from app.solaraecho.applicability import evaluate_terrestrial_applicability
 from app.solaraecho.errors import ModelApplicabilityError, ModelValidationError
 from app.solaraecho.protocol import ApplicabilityRange, ModelCapabilities, ParameterSpec
 from app.solaraecho.schemas import (
@@ -271,7 +272,9 @@ class LogDistancePathLossModel:
                 },
             )
 
-        warnings: list[str] = []
+        warnings: list[str] = list(
+            evaluate_terrestrial_applicability(inputs, model_id=self.MODEL_ID)
+        )
         if params.shadowing_std_db > 0.0:
             warnings.append(
                 "Output includes a seeded synthetic Gaussian shadowing draw; it is a "
