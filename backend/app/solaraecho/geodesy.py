@@ -190,3 +190,95 @@ def prediction_distance_m(
             },
         )
     return distance
+
+
+def _coords_to_unit_vector(coords: GeographicCoordinates) -> tuple[float, float, float]:
+    lat = math.radians(coords.latitude)
+    lon = math.radians(coords.longitude)
+    cos_lat = math.cos(lat)
+    return (
+        cos_lat * math.cos(lon),
+        cos_lat * math.sin(lon),
+        math.sin(lat),
+    )
+
+
+def _unit_vector_to_coords(vec: tuple[float, float, float]) -> GeographicCoordinates:
+    x, y, z = vec
+    norm = math.sqrt(x * x + y * y + z * z)
+    if norm == 0.0:
+        return GeographicCoordinates(latitude=0.0, longitude=0.0)
+    xn, yn, zn = x / norm, y / norm, max(-1.0, min(1.0, z / norm))
+    lat_deg = math.degrees(math.asin(zn))
+    lon_deg = math.degrees(math.atan2(yn, xn))
+    lat_deg = max(-90.0, min(90.0, lat_deg))
+    lon_deg = max(-180.0, min(180.0, lon_deg))
+    return GeographicCoordinates(latitude=lat_deg, longitude=lon_deg)
+
+
+def sample_geodesic_path(
+    origin: GeographicCoordinates,
+    destination: GeographicCoordinates,
+    *,
+    sample_count: int = 65,
+) -> tuple[tuple[float, GeographicCoordinates], ...]:
+    """Sample evenly spaced ``(distance_m, coordinates)`` waypoints along a path.
+
+    Distances are scaled to the exact WGS84 Vincenty surface distance from ``0.0``
+    to ``prediction_distance_m(origin, destination)``. Intermediate waypoints use
+    great-circle spherical linear interpolation (SLERP), handling antimeridian
+    crossings and high latitudes cleanly.
+    """
+
+    if isinstance(sample_count, bool) or sample_count < 2:
+        raise ModelValidationError(
+            "sample_count must be an integer >= 2",
+            details={"sample_count": sample_count},
+        )
+
+    total_distance_m = prediction_distance_m(origin, destination)
+    v0 = _coords_to_unit_vector(origin)
+    v1 = _coords_to_unit_vector(destination)
+    dot = max(-1.0, min(1.0, v0[0] * v1[0] + v0[1] * v1[1] + v0[2] * v1[2]))
+    omega = math.acos(dot)
+    sin_omega = math.sin(omega)
+
+    # Deterministic orthogonal tangent axis for near-antipodal endpoints (sin_omega ≈ 0).
+    if sin_omega < 1e-12:
+        ref = (0.0, 0.0, 1.0) if abs(v0[2]) < 0.9 else (1.0, 0.0, 0.0)
+        cx = v0[1] * ref[2] - v0[2] * ref[1]
+        cy = v0[2] * ref[0] - v0[0] * ref[2]
+        cz = v0[0] * ref[1] - v0[1] * ref[0]
+        cnorm = math.sqrt(cx * cx + cy * cy + cz * cz)
+        ortho = (cx / cnorm, cy / cnorm, cz / cnorm)
+    else:
+        ortho = (0.0, 0.0, 0.0)
+
+    samples: list[tuple[float, GeographicCoordinates]] = []
+    intervals = sample_count - 1
+    for idx in range(sample_count):
+        if idx == 0:
+            samples.append((0.0, origin))
+            continue
+        if idx == intervals:
+            samples.append((total_distance_m, destination))
+            continue
+        fraction = idx / intervals
+        distance_m = total_distance_m * fraction
+        if sin_omega < 1e-12:
+            angle = math.pi * fraction
+            vec = (
+                math.cos(angle) * v0[0] + math.sin(angle) * ortho[0],
+                math.cos(angle) * v0[1] + math.sin(angle) * ortho[1],
+                math.cos(angle) * v0[2] + math.sin(angle) * ortho[2],
+            )
+        else:
+            w0 = math.sin((1.0 - fraction) * omega) / sin_omega
+            w1 = math.sin(fraction * omega) / sin_omega
+            vec = (
+                w0 * v0[0] + w1 * v1[0],
+                w0 * v0[1] + w1 * v1[1],
+                w0 * v0[2] + w1 * v1[2],
+            )
+        samples.append((distance_m, _unit_vector_to_coords(vec)))
+    return tuple(samples)

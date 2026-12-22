@@ -113,3 +113,37 @@ class ModelContractError(SolaraEchoError):
     """Raised when a propagation model violates its output contract."""
 
     default_code = "model_contract_violation"
+
+
+class TerrainError(SolaraEchoError):
+    """Base error for terrestrial terrain profile resolution failures."""
+
+    default_code = "terrain_error"
+
+
+class UnknownTerrainProviderError(TerrainError):
+    """Raised when a requested TerrainProvider identifier is not registered."""
+
+    default_code = "unknown_terrain_provider"
+
+    def __init__(
+        self,
+        provider_id: str,
+        *,
+        available_providers: tuple[str, ...] = (),
+    ) -> None:
+        super().__init__(
+            f"Unknown terrain provider '{provider_id}'",
+            details={
+                "provider_id": provider_id,
+                "available_providers": list(available_providers),
+            },
+        )
+        self.provider_id = provider_id
+        self.available_providers = available_providers
+
+
+class TerrainDataUnavailableError(TerrainError):
+    """Raised when an elevation adapter lacks tile coverage for a requested path."""
+
+    default_code = "terrain_data_unavailable"
