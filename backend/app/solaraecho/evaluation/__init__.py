@@ -1,5 +1,16 @@
 """SolaraEcho analytical fixture suite and evaluation harness (SE-MVP-E04)."""
 
+from app.solaraecho.evaluation.baseline_report import (
+    DEFAULT_REFERENCE_CAMPAIGN_PATH,
+    BaselineBenchmarkReport,
+    EnvironmentTargetProposal,
+    Phase3CheckpointAssessment,
+    Phase3ReadinessCriteria,
+    assess_phase3_readiness,
+    default_phase3_baseline_specs,
+    render_baseline_report_markdown,
+    run_baseline_benchmark,
+)
 from app.solaraecho.evaluation.field import (
     CalibratedFieldEvaluationReport,
     EvaluationLineage,
@@ -44,10 +55,13 @@ from app.solaraecho.evaluation.metrics import (
 __all__ = [
     "AnalyticalFixtureCase",
     "AnalyticalFixtureSuite",
+    "BaselineBenchmarkReport",
     "BoundaryCaseFixture",
     "CalibratedFieldEvaluationReport",
     "DEFAULT_FIXTURE_PATH",
+    "DEFAULT_REFERENCE_CAMPAIGN_PATH",
     "DatasetKind",
+    "EnvironmentTargetProposal",
     "EvaluationLineage",
     "EvaluationMetricSummary",
     "EvaluationPartition",
@@ -55,6 +69,8 @@ __all__ = [
     "EvaluationSample",
     "FieldModelSpec",
     "FieldSampleEvaluationRecord",
+    "Phase3CheckpointAssessment",
+    "Phase3ReadinessCriteria",
     "PowerConversionFixture",
     "ReportDatasetKind",
     "SYNTHETIC_DISCLAIMER",
@@ -64,14 +80,18 @@ __all__ = [
     "SpatialHoldoutSplit",
     "StratifiedSliceMetrics",
     "UNGROUPED_LABEL",
+    "assess_phase3_readiness",
     "build_spatial_holdout_split",
     "classify_frequency_band",
     "compute_error_metrics",
+    "default_phase3_baseline_specs",
     "evaluate_analytical_fixtures",
     "evaluate_calibrated_field_dataset",
     "evaluate_calibrated_observations",
     "evaluate_dataset",
     "load_analytical_fixtures",
+    "render_baseline_report_markdown",
+    "run_baseline_benchmark",
     "samples_from_analytical_fixtures",
     "split_by_geographic_group",
 ]
