@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "project": "SolaraEcho",
+  "milestone": "Phases 3-5 (incl. Phase 2 Terrain Completion): Real-World Data Pipeline, Urban/Indoor Modeling & ML-Assisted Prediction",
+  "source": "SolaraEcho Development Roadmap, October 2026 (Phases 2 completion, 3, 4, and 5); SolaraEcho MVP Brief v0.1",
+  "assumptions": [
+    "Builds on completed SolaraEcho v0.1 (FSPL, log-distance, link budget, API, evaluation harness and UI) within the Radio Atlas modular monolith",
+    "Completes deferred Phase 2 terrestrial terrain-profile adapter and applicability checks before Phase 3 field-data baseline evaluation",
+    "Calibrated field observations with documented antenna and receiver provenance are required before empirical accuracy claims or ML training; detection events (such as SolaraSignal spots) are not calibrated path-loss measurements",
+    "Progression into GPU ray tracing (Phase 4) and production ML deployment (Phase 5) is gated by roadmap decision checkpoints and owner approval",
+    "No universal real-world accuracy target is imposed before calibrated baseline data exists; environment-specific targets are defined from measurement quality and intended use",
+    "Deep learning trained primarily on synthetic measurements remains out of scope"
+  ],
+  "coordination": {
+    "issue_creation": "Create epics then stories; use stable IDs for deduplication and link dependencies after creation. Do not create duplicate issues on rerun.",
+    "execution": "Story dependencies are authoritative; epic dependencies summarize major gates and do not prevent ready stories from starting. Run independent stories in parallel only when file ownership is disjoint.",
+    "workflow": [
+      "todo",
+      "ready",
+      "in_progress",
+      "review",
+      "done",
+      "blocked"
+    ],
+    "definition_of_done": [
+      "Acceptance criteria satisfied",
+      "Tests and lint pass",
+      "PR reviewed",
+      "Evidence and documentation linked",
+      "No scope expansion without owner approval"
+    ],
+    "blocker_policy": "Record blocker and affected IDs; do not invent missing contracts, datasets or empirical claims, and do not mark blocked work complete.",
+    "release_policy": "Owner approves phase-checkpoint transitions and production deployment; ML models ship only if they beat the physics baseline on independent spatial holdouts and calibrate uncertainty."
+  },
+  "epics": [
+    {
+      "id": "SE-P2-E01",
+      "title": "Phase 2 completion: Terrestrial terrain profile and applicability",
+      "source_roadmap_stories": "Phase 2: Physics-based MVP (deferred terrain-profile adapter & applicability checks); MVP Brief §4, §7",
+      "depends_on": [],
+      "stories": [
+        {
+          "id": "SE-P2-S01",
+          "title": "Extend prediction contracts for antenna heights and terrain profiles",
+          "depends_on": [],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Extend endpoint and prediction request schemas with optional TX/RX antenna heights above ground (m) and terrain profile configuration while preserving v0.1 backward compatibility",
+            "Define TerrainProfile, elevation sample and FresnelClearance schemas with explicit units (m) and elevation source provenance metadata",
+            "Document schema evolution, backward-compatibility guarantees and optional-metric activation rules in an ADR"
+          ],
+          "acceptance_criteria": [
+            "Existing v0.1 prediction requests remain valid without breaking changes; non-finite or physically invalid heights and profiles fail validation; contract tests pass"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-2",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P2-S02",
+          "title": "Implement terrestrial terrain-profile adapter and Fresnel clearance checks",
+          "depends_on": [
+            "SE-P2-S01"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Define a pluggable TerrainProvider protocol with an offline elevation-tile adapter and deterministic fixture provider for CI",
+            "Sample elevation profiles along the WGS84 geodesic path and compute effective earth-curvature (k-factor) and first Fresnel-zone clearance",
+            "Populate terrain_clearance_m when a verified terrain profile is provided and keep it unsupported when terrain data is absent"
+          ],
+          "acceptance_criteria": [
+            "Flat-earth and single-knife-edge elevation fixtures reproduce independently calculated Fresnel clearances within documented tolerances; missing elevation tiles degrade cleanly with warnings"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-2",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P2-S03",
+          "title": "Add expanded terrestrial applicability checks and End Phase 2 checkpoint",
+          "depends_on": [
+            "SE-P2-S02"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Add radio-horizon, line-of-sight obstruction, frequency-band and far-field applicability checks across registered terrestrial models",
+            "Surface terrain clearance summaries and applicability warnings in /api/v1/solaraecho/predict and /models while preserving stateless v0.1 behavior when terrain is omitted",
+            "Complete the End Phase 2 decision checkpoint verifying terrestrial API soundness before expanding into new environments"
+          ],
+          "acceptance_criteria": [
+            "Obstructed and beyond-horizon paths emit structured applicability warnings; API contract and regression suites pass; End Phase 2 checkpoint evidence documented"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-2",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P3-E01",
+      "title": "Phase 3: Calibrated observation schema and field ingestion",
+      "source_roadmap_stories": "Phase 3: Real-world data pipeline (Weeks 6–8) — calibrated observation schema, field ingestion & dataset versions",
+      "depends_on": [
+        "SE-P2-E01"
+      ],
+      "stories": [
+        {
+          "id": "SE-P3-S01",
+          "title": "Define calibrated observation record and provenance schema",
+          "depends_on": [
+            "SE-P2-S01"
+          ],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Define CalibratedObservation Pydantic schema covering TX/RX coordinates, heights, frequency (MHz), calibrated received power (dBm) or RSSI with calibration offset, TX power (dBm), antenna gains/metadata, feedline losses, timestamp, environment tag and receiver/device ID",
+            "Require provenance metadata (campaign, calibration status, measurement conditions, license/usage rights, geographic group identifier) and explicitly separate calibrated path-loss observations from uncalibrated detection events such as SolaraSignal spots",
+            "Document dataset storage layout and manifest schema in an ADR aligned with Radio Atlas conventions"
+          ],
+          "acceptance_criteria": [
+            "Uncalibrated observations cannot enter empirical evaluation datasets silently; all units, provenance fields and schema invariants are verified by unit tests"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P3-S02",
+          "title": "Build field measurement ingestion pipeline for RSSI and antenna metadata",
+          "depends_on": [
+            "SE-P3-S01"
+          ],
+          "suggested_agent": "backend-data",
+          "tasks": [
+            "Implement deterministic ingestion adapters for field RSSI and received-power datasets (CSV/JSON/Parquet) along with antenna and receiver calibration metadata",
+            "Normalize inputs to canonical MHz, m, dBm, dBi and dB units while retaining raw source values and structured ingestion audit logs",
+            "Define an optional validated-summary intake interface for future SolaraSignal summaries that enforces calibration preconditions prior to admission"
+          ],
+          "acceptance_criteria": [
+            "Sample field datasets ingest reproducibly with no silent unit coercions; malformed, ambiguous or uncalibrated records are quarantined with explicit rejection codes"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P3-S03",
+          "title": "Implement quality filters and immutable dataset versioning",
+          "depends_on": [
+            "SE-P3-S02"
+          ],
+          "suggested_agent": "backend-data",
+          "tasks": [
+            "Implement configurable quality filters for noise-floor clipping, receiver saturation, duplicate/burst records, implausible timestamps or coordinates and incomplete calibration metadata",
+            "Generate immutable dataset version manifests recording SHA-256 content hashes, filter configuration, provenance summary and retained vs. dropped row counts",
+            "Provide reproducible CLI/module entry points to rebuild and verify versioned dataset snapshots"
+          ],
+          "acceptance_criteria": [
+            "Re-running ingestion and quality filtering on identical inputs produces byte-identical dataset version hashes; every filtered record carries an auditable reason code"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P3-E02",
+      "title": "Phase 3: Geospatial terrain, land-cover and building context",
+      "source_roadmap_stories": "Phase 3: Real-world data pipeline (Weeks 6–8) — terrain, land-cover & building context import",
+      "depends_on": [
+        "SE-P2-E01",
+        "SE-P3-E01"
+      ],
+      "stories": [
+        {
+          "id": "SE-P3-S04",
+          "title": "Import permitted terrain and land-cover context layers",
+          "depends_on": [
+            "SE-P2-S02",
+            "SE-P3-S01"
+          ],
+          "suggested_agent": "backend-data",
+          "tasks": [
+            "Build licensed/permitted import adapters and local caching for public DEM elevation tiles and land-cover/clutter classification layers",
+            "Record data source license, CRS (WGS84/EPSG:4326), spatial resolution and attribution metadata per imported region",
+            "Implement reusable path-feature extractors (elevation summary, obstruction metrics, clutter class fractions along path) under backend/app/solaraecho/features/"
+          ],
+          "acceptance_criteria": [
+            "Permitted terrain and land-cover fixtures load deterministically offline in CI; license and CRS metadata are validated and persisted"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P3-S05",
+          "title": "Import permitted building context and build versioned observation feature tables",
+          "depends_on": [
+            "SE-P3-S03",
+            "SE-P3-S04"
+          ],
+          "suggested_agent": "backend-data",
+          "tasks": [
+            "Add optional building footprint and height import adapter where data licensing permits, with explicit fallback flags when building data is unavailable",
+            "Enrich versioned calibrated observation datasets with terrain, land-cover and building path features to produce versioned feature tables (feature_pipeline_version)",
+            "Verify zero data leakage and deterministic missing-value encoding across repeated builds"
+          ],
+          "acceptance_criteria": [
+            "Enriched feature tables record dataset_version and feature_pipeline_version; absent building or clutter layers are explicitly flagged rather than silently imputed"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P3-E03",
+      "title": "Phase 3: Geographically held-out evaluation and baseline report",
+      "source_roadmap_stories": "Phase 3: Real-world data pipeline (Weeks 6–8) — spatial holdouts, baseline evaluation report & End Phase 3 checkpoint",
+      "depends_on": [
+        "SE-P3-E01",
+        "SE-P3-E02"
+      ],
+      "stories": [
+        {
+          "id": "SE-P3-S06",
+          "title": "Extend evaluation harness for calibrated field datasets and spatial holdouts",
+          "depends_on": [
+            "SE-P3-S03",
+            "SE-P3-S05"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Extend backend/app/solaraecho/evaluation/ to evaluate versioned calibrated field datasets (dataset_kind='calibrated_field') alongside synthetic analytical fixtures",
+            "Enforce geographic spatial-holdout splits with buffer/group isolation and stratified MAE, RMSE and signed bias (dB) breakdowns by frequency band, environment, geography and device",
+            "Persist full evaluation lineage (model version, dataset version, feature pipeline version and split configuration)"
+          ],
+          "acceptance_criteria": [
+            "Automated tests verify zero geographic-group leakage across splits; stratified metrics match hand-calculated reference residuals and remain clearly separated from synthetic fixture runs"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P3-S07",
+          "title": "Produce first empirical baseline report and End Phase 3 readiness checkpoint",
+          "depends_on": [
+            "SE-P3-S06"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Benchmark v0.1 and Phase 2 physics models (FSPL, log-distance and terrain-checked baselines) against the first reproducible calibrated observation dataset on geographic holdouts",
+            "Generate a reproducible baseline evaluation report detailing per-slice error metrics, measurement uncertainty, geographic diversity and proposed environment-specific targets",
+            "Execute the End Phase 3 decision checkpoint evaluating whether measurements are sufficiently calibrated and geographically diverse for downstream modeling and ML"
+          ],
+          "acceptance_criteria": [
+            "Baseline evaluation report regenerates reproducibly from versioned artifacts; End Phase 3 checkpoint recommendation and any collection gaps are documented for owner decision"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-3",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P4-E01",
+      "title": "Phase 4: Environment-specific empirical and ITU-R models",
+      "source_roadmap_stories": "Phase 4: Urban and indoor modeling (Weeks 9–12) — empirical models, material losses & ITU-R P.1812 / P.1238",
+      "depends_on": [
+        "SE-P3-E03"
+      ],
+      "stories": [
+        {
+          "id": "SE-P4-S01",
+          "title": "Implement ITU-R P.1812 terrestrial path-specific propagation model",
+          "depends_on": [
+            "SE-P2-S02",
+            "SE-P3-S04"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Implement an ITU-R P.1812 terrestrial path-specific model behind the PropagationModel protocol consuming terrain elevation profiles, diffraction geometry and surface clutter inputs",
+            "Enforce documented ITU-R P.1812 frequency-range, distance, antenna-height and time-percentage applicability boundaries with structured errors or warnings outside valid bounds",
+            "Verify against independent ITU-R P.1812 reference test cases and register the versioned model in ModelRegistry"
+          ],
+          "acceptance_criteria": [
+            "ITU-R P.1812 outputs match documented verification fixtures within tolerance; out-of-range inputs fail or warn predictably; assumptions and limitations are exposed by the model"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P4-S02",
+          "title": "Implement ITU-R P.1238 indoor model and material/obstruction loss library",
+          "depends_on": [
+            "SE-P2-S01"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Implement an ITU-R P.1238 site-general indoor propagation model (distance power-loss coefficient N, floor penetration loss factor Lf(n) and frequency limits) plus environment-specific urban/indoor empirical baselines",
+            "Create a versioned material and obstruction attenuation catalog (concrete, drywall, glass, foliage, metal) with frequency validity ranges and literature references",
+            "Register indoor and empirical models with explicit environment capabilities and applicability checks"
+          ],
+          "acceptance_criteria": [
+            "Indoor and material-obstruction fixtures reproduce independently calculated values; unsupported frequencies or invalid wall/floor counts are rejected; material provenance is documented"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P4-S03",
+          "title": "Expose urban, indoor and ITU-R models via discovery and prediction APIs",
+          "depends_on": [
+            "SE-P4-S01",
+            "SE-P4-S02"
+          ],
+          "suggested_agent": "backend-api",
+          "tasks": [
+            "Extend /api/v1/solaraecho/models and /api/v1/solaraecho/predict to support optional environment, clutter, terrain-profile and indoor material/floor parameters while maintaining backward compatibility",
+            "Expose per-model frequency ranges, required inputs, environment scope and limitation metadata in discovery responses and OpenAPI schemas",
+            "Add API contract and negative-path integration tests covering all new models and applicability errors"
+          ],
+          "acceptance_criteria": [
+            "Discovery endpoint accurately advertises all registered urban/indoor/ITU-R models and bounds; API contract tests pass with deterministic structured 422 errors for invalid requests"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P4-E02",
+      "title": "Phase 4: Building scene import, materials and Sionna RT prototype",
+      "source_roadmap_stories": "Phase 4: Urban and indoor modeling (Weeks 9–12) — building/scene import, Sionna RT prototype & conditional multipath/AoA",
+      "depends_on": [
+        "SE-P4-E01"
+      ],
+      "stories": [
+        {
+          "id": "SE-P4-S04",
+          "title": "Define 3D building scene import and electromagnetic material schemas",
+          "depends_on": [
+            "SE-P3-S05",
+            "SE-P4-S02"
+          ],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Define SceneDefinition, 3D geometry asset reference and electromagnetic material property schemas (permittivity, conductivity, thickness/scattering metadata) under backend/app/solaraecho/schemas/",
+            "Build scene loader and validation utilities under backend/app/solaraecho/simulation/ verifying coordinate frames, units (m) and complete material bindings",
+            "Document optional GPU/ray-tracing dependency boundaries in an ADR so core stateless Radio Atlas remains CPU-only"
+          ],
+          "acceptance_criteria": [
+            "Malformed meshes, missing material bindings or invalid coordinate frames fail deterministically; core backend CI suite passes without GPU or ray-tracing dependencies installed"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P4-S05",
+          "title": "Prototype Sionna RT ray-tracing adapter behind PropagationModel protocol",
+          "depends_on": [
+            "SE-P4-S04"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Implement an optional SionnaRTModel adapter under backend/app/solaraecho/simulation/ conforming to PropagationModel with configurable reflection depth, diffraction and deterministic solver settings",
+            "Isolate Sionna RT and GPU packages behind an optional pyproject.toml dependency group with clear unavailable-runtime errors when not installed",
+            "Persist simulation configuration lineage (scene content hash, material catalog version, ray-tracing solver version and parameters) for reproducible runs"
+          ],
+          "acceptance_criteria": [
+            "Prototype executes reproducibly on at least one urban and one indoor validation scene; simulation config versions are persisted; standard CPU-only test suite stays green"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P4-S06",
+          "title": "Add conditional path-direction and multipath outputs where supported",
+          "depends_on": [
+            "SE-P4-S05"
+          ],
+          "suggested_agent": "backend-physics",
+          "tasks": [
+            "Extend prediction response and capability schemas to optionally report multipath path delays, powers and azimuth/elevation AoA/AoD in degrees only for directional models that physically compute them",
+            "Enforce that non-directional analytical and empirical models (FSPL, log-distance, ITU-R P.1812 and P.1238) continue marking angle_of_arrival_deg as supported=false",
+            "Document and unit-test angular coordinate conventions (azimuth clockwise from North, elevation from horizontal)"
+          ],
+          "acceptance_criteria": [
+            "Directional ray-tracing outputs include validated multipath/AoA summaries; non-directional models strictly omit AoA and report supported=false; coordinate convention tests pass"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P4-E03",
+      "title": "Phase 4: Urban/indoor validation benchmark and GPU checkpoint",
+      "source_roadmap_stories": "Phase 4: Urban and indoor modeling (Weeks 9–12) — validation scenes, circular AoA metrics & End Phase 4 checkpoint",
+      "depends_on": [
+        "SE-P4-E01",
+        "SE-P4-E02"
+      ],
+      "stories": [
+        {
+          "id": "SE-P4-S07",
+          "title": "Implement circular angular error metrics and sourced urban/indoor scene benchmarks",
+          "depends_on": [
+            "SE-P3-S06",
+            "SE-P4-S06"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Add wrap-around-safe circular angular error metrics (degrees) to backend/app/solaraecho/evaluation/metrics.py and gate reporting on appropriate directional/array ground truth",
+            "Assemble measured or documented sourced urban and indoor validation scenes with provenance metadata and benchmark FSPL, log-distance, ITU-R P.1812/P.1238 and Sionna RT",
+            "Record inference latency, memory footprint and GPU/CPU compute requirements alongside accuracy metrics"
+          ],
+          "acceptance_criteria": [
+            "Circular angular error tests cover 0/360 degree wrap-around cases; comparative urban/indoor benchmark reproduces cleanly with documented data provenance and compute costs"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P4-S08",
+          "title": "Document urban/indoor demonstrations and execute End Phase 4 GPU checkpoint",
+          "depends_on": [
+            "SE-P4-S07",
+            "SE-P4-S03"
+          ],
+          "suggested_agent": "release-documentation",
+          "tasks": [
+            "Document reproducible urban and indoor model demonstrations with explicit frequency, material, scene and environment applicability limitations",
+            "Compile comparative accuracy versus GPU complexity and operational cost evidence to answer the End Phase 4 checkpoint: whether ray tracing improves decisions enough to justify GPU complexity",
+            "Record formal owner decision on retaining, scoping or deferring GPU ray tracing"
+          ],
+          "acceptance_criteria": [
+            "Validated urban/indoor demonstrations and limitations are documented; End Phase 4 go/no-go decision record is reviewed and ready for owner approval"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-4",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P5-E01",
+      "title": "Phase 5: Physics-residual feature pipeline and baseline ML models",
+      "source_roadmap_stories": "Phase 5: ML-assisted prediction (Weeks 13–15) — physics residuals & linear/tree spatial-holdout baselines",
+      "depends_on": [
+        "SE-P3-E03",
+        "SE-P4-E03"
+      ],
+      "stories": [
+        {
+          "id": "SE-P5-S01",
+          "title": "Build physics-residual dataset generator and reproducible training scaffold",
+          "depends_on": [
+            "SE-P3-S05",
+            "SE-P3-S06"
+          ],
+          "suggested_agent": "backend-ml",
+          "tasks": [
+            "Implement physics-model residual computation (observed_loss_db - physics_baseline_loss_db) paired with versioned terrain, clutter, frequency, geometry and device features under backend/app/solaraecho/training/",
+            "Enforce calibrated field-dataset preconditions (rejecting synthetic-only training except in explicit unit-test fixtures) and strict geographic spatial-holdout isolation",
+            "Persist reproducible training run manifests capturing dataset_version, feature_pipeline_version, base physics model version, hyperparameters and random seeds"
+          ],
+          "acceptance_criteria": [
+            "Repeated runs produce identical residual feature sets and manifests; automated leakage guards fail if any holdout geographic group enters training folds"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P5-S02",
+          "title": "Train and compare linear and tree-based residual correction baselines",
+          "depends_on": [
+            "SE-P5-S01"
+          ],
+          "suggested_agent": "backend-ml",
+          "tasks": [
+            "Implement regularized linear (e.g., Ridge/ElasticNet) and tree-based (e.g., gradient-boosted trees / random forest) residual correction baselines trained solely on spatial training folds",
+            "Evaluate combined physics-plus-residual predictions against the physics-only baseline on identical geographic holdouts",
+            "Record feature-importance summaries, model artifact sizes and single-request inference latency"
+          ],
+          "acceptance_criteria": [
+            "Linear and tree-based models train deterministically from seeded configs and emit directly comparable held-out MAE, RMSE and signed bias versus the physics-only baseline"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P5-E02",
+      "title": "Phase 5: Uncertainty calibration, OOD detection and model registry",
+      "source_roadmap_stories": "Phase 5: ML-assisted prediction (Weeks 13–15) — calibrated intervals, OOD detection & versioned ML registry",
+      "depends_on": [
+        "SE-P5-E01"
+      ],
+      "stories": [
+        {
+          "id": "SE-P5-S03",
+          "title": "Calibrate prediction intervals and measure empirical coverage",
+          "depends_on": [
+            "SE-P5-S02"
+          ],
+          "suggested_agent": "backend-ml",
+          "tasks": [
+            "Implement calibrated prediction intervals (e.g., split conformal or quantile calibration on geographically isolated calibration folds)",
+            "Measure empirical interval coverage, calibration error and interval width across target nominal levels (e.g., 80% and 90%) by environment and geography",
+            "Populate empirical_confidence_interval_db in prediction responses only when a validated calibration artifact is active"
+          ],
+          "acceptance_criteria": [
+            "Calibration diagnostics pass synthetic distribution unit tests and report empirical coverage on spatial holdouts; uncalibrated models continue marking empirical_confidence_interval_db unsupported"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P5-S04",
+          "title": "Implement out-of-distribution input detection and safe physics fallback",
+          "depends_on": [
+            "SE-P5-S02"
+          ],
+          "suggested_agent": "backend-ml",
+          "tasks": [
+            "Fit training-domain envelopes and OOD detectors over frequency, path distance, terrain/clutter features and geographic extent",
+            "Emit structured OOD warnings and fall back safely to the underlying physics-only baseline (suppressing extrapolated ML residual corrections and empirical intervals) when inputs fall outside training support",
+            "Test OOD handling on out-of-band frequencies, unseen geographic regions and extreme distances"
+          ],
+          "acceptance_criteria": [
+            "Out-of-distribution requests trigger explicit warnings and never return unguarded ML extrapolations; fallback behavior passes unit and integration tests"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P5-S05",
+          "title": "Register versioned ML models and integrate inference behind PropagationModel",
+          "depends_on": [
+            "SE-P5-S03",
+            "SE-P5-S04"
+          ],
+          "suggested_agent": "architecture",
+          "tasks": [
+            "Implement versioned ML artifact registration under backend/app/solaraecho/inference/ storing artifact SHA-256 hash, training run ID, dataset_version, feature_pipeline_version, base physics model version and calibration metadata",
+            "Expose ML-assisted residual predictors through the PropagationModel protocol and ModelRegistry with full provenance, uncertainty and OOD metadata in /api/v1/solaraecho/models and /predict",
+            "Gate ML model activation behind a default-off feature flag until the Phase 5 release checkpoint passes"
+          ],
+          "acceptance_criteria": [
+            "Versioned ML artifacts load deterministically with full lineage in API responses; disabling the ML flag cleanly restores physics-only behavior"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "id": "SE-P5-E03",
+      "title": "Phase 5: Stratified uplift evaluation and ship-or-reject gate",
+      "source_roadmap_stories": "Phase 5: ML-assisted prediction (Weeks 13–15) — stratified evaluation & End Phase 5 ship-or-reject checkpoint",
+      "depends_on": [
+        "SE-P5-E01",
+        "SE-P5-E02"
+      ],
+      "stories": [
+        {
+          "id": "SE-P5-S06",
+          "title": "Run stratified uplift evaluation by frequency, environment, geography and device",
+          "depends_on": [
+            "SE-P5-S02",
+            "SE-P5-S03",
+            "SE-P5-S04"
+          ],
+          "suggested_agent": "quality-evaluation",
+          "tasks": [
+            "Run independent spatial-holdout benchmarks comparing physics-only baselines against linear and tree-based ML corrections stratified by frequency band, environment, geographic region and device",
+            "Evaluate empirical prediction-interval coverage, worst-slice regression behavior and OOD fallback rates",
+            "Document any frequency bands, environments, regions or receiver devices where ML degrades accuracy relative to physics baselines"
+          ],
+          "acceptance_criteria": [
+            "Stratified uplift report reproduces end-to-end from versioned datasets and model artifacts and explicitly flags both uplift and regression slices"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        },
+        {
+          "id": "SE-P5-S07",
+          "title": "Execute End Phase 5 ship-or-reject checkpoint and handoff",
+          "depends_on": [
+            "SE-P5-S05",
+            "SE-P5-S06"
+          ],
+          "suggested_agent": "release-documentation",
+          "tasks": [
+            "Apply the Phase 5 exit criterion (ML model beats the physics baseline on independent spatial holdouts and improves uncertainty, or is rejected) and compile the formal evidence package",
+            "Document ML rollback and feature-disable procedures, training reproducibility instructions, scientific limitations and remaining Phase 6-7 roadmap items",
+            "Submit ship-or-reject recommendation for explicit owner approval before enabling ML-assisted predictions in production"
+          ],
+          "acceptance_criteria": [
+            "Ship-or-reject decision is evidence-backed with explicit rejection path if uplift or calibration fails; no ML model is enabled in production without owner sign-off"
+          ],
+          "labels": [
+            "solaraecho",
+            "phase-5",
+            "story"
+          ],
+          "status": "todo"
+        }
+      ]
+    }
+  ]
+}
