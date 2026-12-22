@@ -20,16 +20,18 @@ from app.solaraecho.errors import (
     ModelValidationError,
     SolaraEchoError,
     UnknownModelError,
+    UnknownTerrainProviderError,
 )
 from app.solaraecho.protocol import ModelCapabilities
 from app.solaraecho.schemas import SCHEMA_VERSION, PredictionRequest, PredictionResponse
 from app.solaraecho.service import PredictionService
+from app.solaraecho.terrain import TerrainProviderMetadata
 
 router = APIRouter(prefix="/solaraecho", tags=["solaraecho"])
 
 
 class ModelDiscoveryResponse(BaseModel):
-    """Versioned listing of registered SolaraEcho propagation models and capabilities."""
+    """Versioned listing of registered SolaraEcho propagation models and terrain providers."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -41,6 +43,13 @@ class ModelDiscoveryResponse(BaseModel):
         description=(
             "Registered propagation models in deterministic sorted order, including "
             "supported parameters, versions, applicability ranges, assumptions, and limitations."
+        ),
+    )
+    terrain_providers: list[TerrainProviderMetadata] = Field(
+        default_factory=list,
+        description=(
+            "Registered offline terrestrial terrain-profile providers available for optional "
+            "line-of-sight and first Fresnel-zone clearance evaluation."
         ),
     )
 
@@ -64,8 +73,10 @@ _PREDICT_RESPONSES: dict[int | str, dict[str, Any]] = {
         "model": ValidationErrorResponse,
         "description": (
             "Request validation failed (`validation_error`), unknown model or version "
-            "(`unknown_model`), invalid model parameters (`invalid_model_parameters` / "
-            "`zero_distance`), or inputs outside model applicability (`model_not_applicable`)."
+            "(`unknown_model`), unknown terrain provider (`unknown_terrain_provider`), "
+            "invalid model parameters or terrain profile (`invalid_model_parameters` / "
+            "`invalid_terrain_profile` / `zero_distance`), or inputs outside model applicability "
+            "(`model_not_applicable`)."
         ),
         "content": {
             "application/json": {
@@ -89,6 +100,13 @@ _PREDICT_RESPONSES: dict[int | str, dict[str, Any]] = {
                         "value": _error_example(
                             "unknown_model",
                             "Unknown propagation model 'itu_p1812'",
+                        ),
+                    },
+                    "unknown_terrain_provider": {
+                        "summary": "Unregistered terrain provider identifier",
+                        "value": _error_example(
+                            "unknown_terrain_provider",
+                            "Unknown terrain provider 'srtm_remote'",
                         ),
                     },
                     "invalid_model_parameters": {
@@ -128,12 +146,12 @@ _PREDICT_RESPONSES: dict[int | str, dict[str, Any]] = {
 @router.get(
     "/models",
     response_model=ModelDiscoveryResponse,
-    summary="List registered SolaraEcho propagation models",
+    summary="List registered SolaraEcho propagation models and terrain providers",
     description=(
-        "Returns registered terrestrial propagation models in deterministic sorted order "
-        "along with their versions, supported parameters, applicability notes, physical "
-        "assumptions, limitations, and explicitly unsupported metrics. Stateless; no "
-        "database is required."
+        "Returns registered terrestrial propagation models and offline terrain-profile "
+        "providers in deterministic sorted order along with versions, supported parameters, "
+        "applicability notes, physical assumptions, limitations, and explicitly unsupported "
+        "metrics. Stateless; no database is required."
     ),
 )
 def list_models(
@@ -147,23 +165,26 @@ def list_models(
         ),
     ] = False,
 ) -> ModelDiscoveryResponse:
-    """Discover registered propagation models and their capability metadata."""
+    """Discover registered propagation models, terrain providers, and capability metadata."""
 
     return ModelDiscoveryResponse(
         schema_version=SCHEMA_VERSION,
         models=list(service.list_models(default_only=default_only)),
+        terrain_providers=list(service.list_terrain_providers()),
     )
 
 
 @router.post(
     "/predict",
     response_model=PredictionResponse,
-    summary="Predict terrestrial path loss and theoretical received power",
+    summary=(
+        "Predict terrestrial path loss, theoretical received power, and optional terrain clearance"
+    ),
     description=(
-        "Computes WGS84 geodesic separation distance, analytical path loss (dB), and "
-        "theoretical received power (dBm) for a point-to-point terrestrial link using "
-        "a registered propagation model. Returns versioned results with explicit units, "
-        "assumptions, warnings, and unsupported metrics. Stateless; no database is required."
+        "Computes WGS84 geodesic separation distance, analytical path loss (dB), "
+        "theoretical received power (dBm), optional first Fresnel-zone terrain clearance (m), "
+        "and terrestrial applicability warnings for a point-to-point link using a registered "
+        "propagation model. Stateless; no database is required."
     ),
     responses=_PREDICT_RESPONSES,
 )
@@ -175,7 +196,12 @@ def predict_propagation(
 
     try:
         return service.predict(request)
-    except (UnknownModelError, ModelValidationError, ModelApplicabilityError) as exc:
+    except (
+        UnknownModelError,
+        UnknownTerrainProviderError,
+        ModelValidationError,
+        ModelApplicabilityError,
+    ) as exc:
         raise APIError(422, exc.code, exc.message) from exc
     except (ModelContractError, SolaraEchoError) as exc:
         raise APIError(500, exc.code, exc.message) from exc

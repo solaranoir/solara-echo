@@ -5,6 +5,10 @@ analytical physics models, link budget, and prediction service following
 Radio Atlas backend conventions (ADR-001).
 """
 
+from app.solaraecho.applicability import (
+    evaluate_terrestrial_applicability,
+    radio_horizon_distance_m,
+)
 from app.solaraecho.errors import (
     DuplicateModelError,
     ModelApplicabilityError,
@@ -172,11 +176,13 @@ __all__ = [
     "create_default_terrain_registry",
     "dbm_to_watts",
     "earth_curvature_bulge_m",
+    "evaluate_terrestrial_applicability",
     "first_fresnel_radius_m",
     "geodesic_distance_km",
     "geodesic_distance_m",
     "parse_log_distance_parameters",
     "prediction_distance_m",
+    "radio_horizon_distance_m",
     "sample_geodesic_path",
     "unsupported_metrics_without",
     "validate_path_loss_result",

@@ -24,15 +24,18 @@ explicitly unsupported v0.1 metrics.
 Returns `ModelDiscoveryResponse`:
 - `schema_version`: `"0.1"`
 - `models`: sorted list of `ModelCapabilities` (`fspl@0.1.0`, `log_distance@0.1.0`)
+- `terrain_providers`: sorted list of `TerrainProviderMetadata` describing registered offline
+  elevation-profile providers (defaults to `fixture_flat_earth` deterministic fixture)
 
 ---
 
 ## 2. Point-to-Point Prediction — `POST /api/v1/solaraecho/predict`
 
-Computes WGS84 geodesic distance, propagation path loss (`dB`), and theoretical received
-power (`dBm`) using a registered model.
+Computes WGS84 geodesic distance, propagation path loss (`dB`), theoretical received
+power (`dBm`), optional first Fresnel-zone terrain clearance (`m`), and unified terrestrial
+applicability warnings using a registered model.
 
-### Example Request (`fspl`)
+### Example Request (`fspl` — v0.1 stateless baseline)
 
 ```json
 {
@@ -52,6 +55,35 @@ power (`dBm`) using a registered model.
   "model_parameters": {}
 }
 ```
+
+### Example Request (`fspl` with antenna heights and terrain profile — Phase 2 completion)
+
+```json
+{
+  "schema_version": "0.1",
+  "model_id": "fspl",
+  "transmitter": {
+    "coordinates": { "latitude": 45.5231, "longitude": -122.6765 },
+    "power_dbm": 36.9897,
+    "antenna_gain_dbi": 0.0,
+    "antenna_height_m": 60.0
+  },
+  "receiver": {
+    "coordinates": { "latitude": 45.568092, "longitude": -122.6765 },
+    "antenna_gain_dbi": 0.0,
+    "antenna_height_m": 60.0
+  },
+  "frequency_mhz": 146.52,
+  "terrain": {
+    "provider_id": "fixture_flat_earth",
+    "sample_count": 33,
+    "effective_earth_radius_factor": 1.3333333333333333
+  }
+}
+```
+
+Callers may alternatively pass `terrain.profile` inline (ordered `samples` starting at
+`distance_m = 0.0` with `provenance` metadata) instead of `terrain.provider_id`.
 
 ### Example Request (`log_distance` with seeded shadowing)
 
@@ -86,7 +118,14 @@ Returns `PredictionResponse` containing `schema_version` (`"0.1"`), `provenance`
 (`"analytical_modeled"`), `empirical_validation_status`
 (`"unvalidated_analytical_baseline"`), `model`, `distance_km`, `distance_m`,
 `frequency_mhz`, `frequency_hz`, `path_loss_db`, `received_power_dbm`, `link_budget`,
+`terrain_clearance_m` (`float | null`), `fresnel_clearance` (`FresnelClearance | null`),
 `parameters_used`, `units`, `assumptions`, `warnings`, and `unsupported_metrics`.
+
+When a verified terrain profile is evaluated, `terrain_clearance_m` and `fresnel_clearance`
+are populated and `terrain_clearance_m` is removed from `unsupported_metrics`. When terrain
+is omitted or elevation tiles are unavailable for the path, `terrain_clearance_m` remains
+`null` and listed as `supported: false` (with an explicit advisory warning on missing tile
+coverage).
 
 ---
 
@@ -105,8 +144,10 @@ All errors use Radio Atlas's structured error envelope (`backend/app/api/errors.
 
 | HTTP Status | `error.code` | Cause |
 | --- | --- | --- |
-| `422` | `validation_error` | Pydantic request schema violation (`details` list included; e.g., non-finite float, out-of-range coordinates, coincident endpoints, extra field, malformed JSON) |
+| `422` | `validation_error` | Pydantic request schema violation (`details` list included; e.g., non-finite float, out-of-range coordinates or antenna heights, malformed terrain profile, extra field, malformed JSON) |
 | `422` | `unknown_model` | Requested `model_id` or `model_version` is not registered |
+| `422` | `unknown_terrain_provider` | Requested `terrain.provider_id` is not registered |
+| `422` | `invalid_terrain_profile` | Inline `terrain.profile` total length does not match the WGS84 link distance within tolerance |
 | `422` | `invalid_model_parameters` | Missing, invalid, or unexpected model-specific parameters |
 | `422` | `zero_distance` | Separation distance is zero |
 | `422` | `model_not_applicable` | Valid inputs outside a model's applicability bounds (e.g., `distance_m < reference_distance_m`) |
